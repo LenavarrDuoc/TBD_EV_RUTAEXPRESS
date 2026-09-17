@@ -401,15 +401,7 @@ CREATE TABLE HISTORIAL
     
     CONSTRAINT fk_historial_pedido
         FOREIGN KEY (id_pedido)
-        REFERENCES PEDIDO (id_pedido),
-
-    CONSTRAINT fk_historial_estado_ant
-        FOREIGN KEY (estado_anterior)
-        REFERENCES ESTADO_PEDIDO(id_estado),
-
-    CONSTRAINT fk_historial_estado_nuevo
-        FOREIGN KEY (estado_nuevo)
-        REFERENCES ESTADO_PEDIDO(id_estado)
+        REFERENCES PEDIDO (id_pedido)
 );
 
 
@@ -424,10 +416,6 @@ CREATE TABLE REP_PEDIDOS_RECHAZADOS
         (START WITH 1 INCREMENT BY 1),
 
     id_pedido           NUMBER(10)  NOT NULL,
-    id_repartidor       NUMBER(10)  NOT NULL,
-    id_cliente          NUMBER(10)  NOT NULL,
-    id_destinatario     NUMBER(10)  NOT NULL,
-    id_ruta             NUMBER(10)  NOT NULL,
 
     fecha_recepcion     DATE        NOT NULL,
     fecha_comprometida  DATE        NOT NULL,
@@ -440,25 +428,9 @@ CREATE TABLE REP_PEDIDOS_RECHAZADOS
     CONSTRAINT pk_rep_rechazados
         PRIMARY KEY (id_reporte),
 
-    CONSTRAINT fk_rep_rechazo_pedido
+    CONSTRAINT fk_rep_rechazados_pedido
         FOREIGN KEY (id_pedido)
-        REFERENCES PEDIDO (id_pedido),
-
-    CONSTRAINT fk_rep_rechazo_repartidor
-        FOREIGN KEY (id_repartidor)
-        REFERENCES REPARTIDOR (id_repartidor),
-
-    CONSTRAINT fk_rep_rechazo_cliente
-        FOREIGN KEY (id_cliente)
-        REFERENCES CLIENTE (id_cliente),
-
-    CONSTRAINT fk_rep_rechazo_destinatario
-        FOREIGN KEY (id_destinatario)
-        REFERENCES DESTINATARIO (id_destinatario),
-
-    CONSTRAINT fk_rep_rechazo_ruta
-        FOREIGN KEY (id_ruta)
-        REFERENCES RUTA (id_ruta)
+        REFERENCES PEDIDO (id_pedido)
 );
 
 
@@ -471,10 +443,6 @@ CREATE TABLE REP_PEDIDOS_CANCELADOS
         (START WITH 1 INCREMENT BY 1),
 
     id_pedido           NUMBER(10)  NOT NULL,
-    id_cliente          NUMBER(10)  NOT NULL,
-    id_destinatario     NUMBER(10)  NOT NULL,
-    id_ruta             NUMBER(10),
-    id_repartidor       NUMBER(10),
 
     fecha_recepcion     DATE  NOT NULL,
     fecha_comprometida  DATE  NOT NULL,
@@ -489,25 +457,9 @@ CREATE TABLE REP_PEDIDOS_CANCELADOS
     CONSTRAINT pk_rep_cancelados
         PRIMARY KEY (id_reporte),
 
-    CONSTRAINT fk_rep_cancela_pedido
+    CONSTRAINT fk_rep_cancelados_pedido
         FOREIGN KEY (id_pedido)
-        REFERENCES PEDIDO (id_pedido),
-
-    CONSTRAINT fk_rep_cancela_cliente
-        FOREIGN KEY (id_cliente)
-        REFERENCES CLIENTE (id_cliente),
-
-    CONSTRAINT fk_rep_cancela_destinatario
-        FOREIGN KEY (id_destinatario)
-        REFERENCES DESTINATARIO (id_destinatario),
-
-    CONSTRAINT fk_rep_cancela_ruta
-        FOREIGN KEY (id_ruta)
-        REFERENCES RUTA (id_ruta),
-
-    CONSTRAINT fk_rep_cancela_repartidor
-        FOREIGN KEY (id_repartidor)
-        REFERENCES REPARTIDOR (id_repartidor)
+        REFERENCES PEDIDO (id_pedido)
 );
 
 
@@ -520,10 +472,6 @@ CREATE TABLE REP_PEDIDOS_ENTREGADOS
         (START WITH 1 INCREMENT BY 1),
 
     id_pedido           NUMBER(10)  NOT NULL,
-    id_repartidor       NUMBER(10)  NOT NULL,
-    id_cliente          NUMBER(10)  NOT NULL,
-    id_destinatario     NUMBER(10)  NOT NULL,
-    id_ruta             NUMBER(10)  NOT NULL,
 
     fecha_recepcion     DATE        NOT NULL,
     fecha_comprometida  DATE        NOT NULL,
@@ -537,27 +485,11 @@ CREATE TABLE REP_PEDIDOS_ENTREGADOS
     CONSTRAINT pk_rep_entregados
         PRIMARY KEY (id_reporte),
 
-    CONSTRAINT fk_rep_entrega_pedido
+    CONSTRAINT fk_rep_entregados_pedido
         FOREIGN KEY (id_pedido)
         REFERENCES PEDIDO (id_pedido),
 
-    CONSTRAINT fk_rep_entrega_repartidor
-        FOREIGN KEY (id_repartidor)
-        REFERENCES REPARTIDOR (id_repartidor),
-
-    CONSTRAINT fk_rep_entrega_cliente
-        FOREIGN KEY (id_cliente)
-        REFERENCES CLIENTE (id_cliente),
-
-    CONSTRAINT fk_rep_entrega_destinatario
-        FOREIGN KEY (id_destinatario)
-        REFERENCES DESTINATARIO (id_destinatario),
-
-    CONSTRAINT fk_rep_entrega_ruta
-        FOREIGN KEY (id_ruta)
-        REFERENCES RUTA (id_ruta),
-
-    CONSTRAINT chk_rep_entrega_conformidad
+    CONSTRAINT chk_rep_entregados_conformidad
         CHECK (conformidad IN ('SI', 'NO'))
 );
 --commit;

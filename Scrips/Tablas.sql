@@ -314,11 +314,11 @@ AFTER INSERT OR UPDATE OF id_estado ON PEDIDO
 FOR EACH ROW
 BEGIN
     IF INSERTING THEN
-        INSERT INTO HISTORIAL (id_pedido, fecha, estado, operacion)
-        VALUES (:NEW.id_pedido, SYSDATE, :NEW.id_estado, 'Creación inicial del pedido');
+        INSERT INTO HISTORIAL (id_pedido, id_estado, fecha, operacion)
+        VALUES (:NEW.id_pedido, :NEW.id_estado, SYSDATE, 'Creación inicial del pedido');
     ELSIF UPDATING THEN
-        INSERT INTO HISTORIAL (id_pedido, fecha, estado, operacion)
-        VALUES (:NEW.id_pedido, SYSDATE, :NEW.id_estado, 'Actualización de estado');
+        INSERT INTO HISTORIAL (id_pedido, id_estado, fecha, operacion)
+        VALUES (:NEW.id_pedido, :NEW.id_estado, SYSDATE, 'Actualización de estado');
     END IF;
 END;
 / 

@@ -1,8 +1,8 @@
---NOTA: TODAS LAS FUNCIONES "TRUNCATE TABLE" DECLARADAS ESTÁN SOLO A MODO DE PRUEBA DE INSERCIÓN DE DATOS. NO SE UTILIZARÁN EN PRODUCCIÓN.
+
+
 --=========================
 --POBL. CLIENTES:
 --=========================
-TRUNCATE TABLE CLIENTE;
 
 INSERT INTO CLIENTE (numrut, dvrut, razon_social, nombre_contacto, telefono, email)
 VALUES ('18000000', '3', 'Comercial Andina SpA', 'Carlos Muñoz', '912345678', 'carlos.munoz@andina.cl');
@@ -313,7 +313,7 @@ COMMIT;
 --=========================
 --POBL. REGIÓN:
 --=========================
-TRUNCATE TABLE REGION;
+
 
 -- Inserción de las 16 regiones de Chile según numeración oficial
 INSERT INTO REGION (id_region, nombre) VALUES (1, 'Región de Tarapacá');
@@ -342,7 +342,6 @@ COMMIT;
 --=========================
 --POBL. COMUNAS:
 --=========================
-TRUNCATE TABLE COMUNA;
 
 -- REGIONAL 15: ARICA Y PARINACOTA
 INSERT INTO COMUNA (id_region, nombre) VALUES (15, 'Arica');
@@ -701,7 +700,7 @@ INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Aysén');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Cisnes');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Guaitecas');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Cochrane');
-INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'O''Higgins');
+INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'O Higgins');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Tortel');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Chile Chico');
 INSERT INTO COMUNA (id_region, nombre) VALUES (11, 'Río Ibáñez');
@@ -716,7 +715,7 @@ INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Antártica');
 INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Porvenir');
 INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Primavera');
 INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Timaukel');
-INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Natales');
+INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Puerto Natales');
 INSERT INTO COMUNA (id_region, nombre) VALUES (12, 'Torres del Paine');
 
 COMMIT;
@@ -728,375 +727,114 @@ COMMIT;
 --=========================
 --POBL. DIRECCION:
 --=========================
-TRUNCATE TABLE DIRECCION;
+--Se cambia sintaxis por una con select dentro de VALUES ya que, estando fuera y secuencial, daba error en el autogenerado de id_direccion en las primeras direcciones.
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Arica' AND id_region = 15), 125, 'Av. 21 de Mayo');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Iquique' AND id_region = 1), 1250, 'Av. Arturo Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Iquique' AND id_region = 1), 684, 'Serrano');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Alto Hospicio' AND id_region = 1), 920, 'Los Algarrobos');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Alto Hospicio' AND id_region = 1), 1455, 'Las Parcelas');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Antofagasta' AND id_region = 2), 450, 'Av. Argentina');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Antofagasta' AND id_region = 2), 1278, 'Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Calama' AND id_region = 2), 735, 'Baquedano');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Calama' AND id_region = 2), 1680, 'Granaderos');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Copiapó' AND id_region = 3), 625, 'Copayapu');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Copiapó' AND id_region = 3), 1140, 'Los Carrera');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Vallenar' AND id_region = 3), 385, 'O Higgins');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Vallenar' AND id_region = 3), 920, 'Arturo Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Serena' AND id_region = 4), 1450, 'Av. del Mar');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Serena' AND id_region = 4), 735, 'Balmaceda');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Coquimbo' AND id_region = 4), 1125, 'Aldunate');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Coquimbo' AND id_region = 4), 1860, 'Varela');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Ovalle' AND id_region = 4), 540, 'Ariztía');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Valparaíso' AND id_region = 5), 850, 'Pedro Montt');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Valparaíso' AND id_region = 5), 1320, 'Errázuriz');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Viña del Mar' AND id_region = 5), 420, 'Libertad');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Viña del Mar' AND id_region = 5), 1560, '1 Norte');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Concón' AND id_region = 5), 735, 'Concón');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Quillota' AND id_region = 5), 1240, '21 de Mayo');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Antonio' AND id_region = 5), 580, 'Freire');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Santiago' AND id_region = 13), 1250, 'Alameda');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Santiago' AND id_region = 13), 845, 'Portugal');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Cisterna' AND id_region = 13), 620, 'Av. Lo Ovalle');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Cisterna' AND id_region = 13), 1480, 'Gran Avenida');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Florida' AND id_region = 13), 950, 'Vicuña Mackenna');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Florida' AND id_region = 13), 2145, 'Walker Martínez');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Granja' AND id_region = 13), 730, 'Santa Rosa');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Granja' AND id_region = 13), 1685, 'Américo Vespucio');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puente Alto' AND id_region = 13), 580, 'Av. Concha y Toro');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puente Alto' AND id_region = 13), 1420, 'Av. Gabriela');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Recoleta' AND id_region = 13), 850, 'Av. México');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Recoleta' AND id_region = 13), 1255, 'Einstein');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Maipú' AND id_region = 13), 650, 'Pajaritos');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Maipú' AND id_region = 13), 1830, 'Tres Poniente');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Ñuñoa' AND id_region = 13), 420, 'Irarrázaval');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Ñuñoa' AND id_region = 13), 875, 'Pedro de Valdivia');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Providencia' AND id_region = 13), 720, 'Providencia');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Providencia' AND id_region = 13), 1180, 'Manuel Montt');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Las Condes' AND id_region = 13), 560, 'Apoquindo');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Las Condes' AND id_region = 13), 1540, 'Manquehue');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Pudahuel' AND id_region = 13), 850, 'Américo Vespucio');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Pudahuel' AND id_region = 13), 1720, 'San Pablo');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Huechuraba' AND id_region = 13), 640, 'Av. El Salto');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Huechuraba' AND id_region = 13), 1325, 'Santa Clara');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Miguel' AND id_region = 13), 485, 'Gran Avenida');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Miguel' AND id_region = 13), 1160, 'Departamental');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Rancagua' AND id_region = 6), 650, 'O Carrol');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Rancagua' AND id_region = 6), 1240, 'Alameda');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Fernando' AND id_region = 6), 580, 'República');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Fernando' AND id_region = 6), 940, 'Manuel Rodríguez');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Talca' AND id_region = 7), 720, '1 Norte');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Talca' AND id_region = 7), 1350, '2 Sur');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Curicó' AND id_region = 7), 485, 'Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Curicó' AND id_region = 7), 980, 'Alameda');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Chillán' AND id_region = 16), 620, '5 de Abril');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Chillán' AND id_region = 16), 1145, 'O Higgins');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'San Carlos' AND id_region = 16), 735, 'Baquedano');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Concepción' AND id_region = 8), 850, 'O Higgins');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Concepción' AND id_region = 8), 1260, 'Los Carrera');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Talcahuano' AND id_region = 8), 540, 'Colón');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Hualpén' AND id_region = 8), 980, 'Hualpén');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Los Ángeles' AND id_region = 8), 620, 'Pedro Stark');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Temuco' AND id_region = 9), 750, 'Alemania');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Temuco' AND id_region = 9), 1320, 'Av. Caupolicán');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Villarrica' AND id_region = 9), 480, 'O Higgins');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Angol' AND id_region = 9), 920, 'Pedro de Valdivia');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Valdivia' AND id_region = 14), 620, 'Picarte');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Valdivia' AND id_region = 14), 1180, 'Ramón Picarte');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Unión' AND id_region = 14), 450, 'Esmeralda');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puerto Montt' AND id_region = 10), 750, 'Antonio Varas');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puerto Montt' AND id_region = 10), 1240, 'Urmeneta');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puerto Varas' AND id_region = 10), 680, 'San Francisco');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Osorno' AND id_region = 10), 930, 'Ramírez');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Coyhaique' AND id_region = 11), 520, 'Baquedano');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Coyhaique' AND id_region = 11), 845, 'Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Punta Arenas' AND id_region = 12), 620, 'Bories');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Punta Arenas' AND id_region = 12), 1140, 'José Menéndez');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puerto Natales' AND id_region = 12), 385, 'Bulnes');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Arica' AND id_region = 15), 500, 'Av. Diego Portales');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Iquique' AND id_region = 1), 340, 'Baquedano');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Antofagasta' AND id_region = 2), 2100, 'Av. Angamos');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Copiapó' AND id_region = 3), 450, 'Atacama');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'La Serena' AND id_region = 4), 890, 'Francisco de Aguirre');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Viña del Mar' AND id_region = 5), 300, 'Álvarez');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Santiago' AND id_region = 13), 500, 'Agustinas');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Maipú' AND id_region = 13), 1200, 'Av. Los Pajaritos');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Rancagua' AND id_region = 6), 310, 'Brasil');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Talca' AND id_region = 7), 520, '1 Oriente');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Chillán' AND id_region = 16), 820, 'El Roble');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Concepción' AND id_region = 8), 450, 'San Martín');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Temuco' AND id_region = 9), 610, 'Prat');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Valdivia' AND id_region = 14), 320, 'Independencia');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Puerto Montt' AND id_region = 10), 410, 'Diego Portales');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Putre' AND id_region = 15), 315, 'Los Libertadores');
+INSERT INTO DIRECCION (id_comuna, nro, calle) VALUES ((SELECT id_comuna FROM COMUNA WHERE nombre = 'Arica' AND id_region = 15), 842, 'Santa María');
 
--- REGIÓN DE ARICA Y PARINACOTA
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 125, 'Av. 21 de Mayo'
-FROM COMUNA WHERE nombre = 'Arica' AND id_region = 15;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 842, 'Santa María'
-FROM COMUNA WHERE nombre = 'Arica' AND id_region = 15;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 315, 'Los Libertadores'
-FROM COMUNA WHERE nombre = 'Putre' AND id_region = 15;
-
--- REGIÓN DE TARAPACÁ
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1250, 'Av. Arturo Prat'
-FROM COMUNA WHERE nombre = 'Iquique' AND id_region = 1;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 684, 'Serrano'
-FROM COMUNA WHERE nombre = 'Iquique' AND id_region = 1;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 920, 'Los Algarrobos'
-FROM COMUNA WHERE nombre = 'Alto Hospicio' AND id_region = 1;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1455, 'Las Parcelas'
-FROM COMUNA WHERE nombre = 'Alto Hospicio' AND id_region = 1;
-
--- REGIÓN DE ANTOFAGASTA
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 450, 'Av. Argentina'
-FROM COMUNA WHERE nombre = 'Antofagasta' AND id_region = 2;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1278, 'Prat'
-FROM COMUNA WHERE nombre = 'Antofagasta' AND id_region = 2;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 735, 'Baquedano'
-FROM COMUNA WHERE nombre = 'Calama' AND id_region = 2;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1680, 'Granaderos'
-FROM COMUNA WHERE nombre = 'Calama' AND id_region = 2;
-
--- REGIÓN DE ATACAMA
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 625, 'Copayapu'
-FROM COMUNA WHERE nombre = 'Copiapó' AND id_region = 3;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1140, 'Los Carrera'
-FROM COMUNA WHERE nombre = 'Copiapó' AND id_region = 3;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 385, 'O Higgins'
-FROM COMUNA WHERE nombre = 'Vallenar' AND id_region = 3;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 920, 'Arturo Prat'
-FROM COMUNA WHERE nombre = 'Vallenar' AND id_region = 3;
-
--- REGIÓN DE COQUIMBO
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1450, 'Av. del Mar'
-FROM COMUNA WHERE nombre = 'La Serena' AND id_region = 4;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 735, 'Balmaceda'
-FROM COMUNA WHERE nombre = 'La Serena' AND id_region = 4;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1125, 'Aldunate'
-FROM COMUNA WHERE nombre = 'Coquimbo' AND id_region = 4;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1860, 'Varela'
-FROM COMUNA WHERE nombre = 'Coquimbo' AND id_region = 4;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 540, 'Ariztía'
-FROM COMUNA WHERE nombre = 'Ovalle' AND id_region = 4;
-
--- REGIÓN DE VALPARAÍSO
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 850, 'Pedro Montt'
-FROM COMUNA WHERE nombre = 'Valparaíso' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1320, 'Errázuriz'
-FROM COMUNA WHERE nombre = 'Valparaíso' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 420, 'Libertad'
-FROM COMUNA WHERE nombre = 'Viña del Mar' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1560, '1 Norte'
-FROM COMUNA WHERE nombre = 'Viña del Mar' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 735, 'Concón'
-FROM COMUNA WHERE nombre = 'Concón' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1240, '21 de Mayo'
-FROM COMUNA WHERE nombre = 'Quillota' AND id_region = 5;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 580, 'Freire'
-FROM COMUNA WHERE nombre = 'San Antonio' AND id_region = 5;
-
--- REGIÓN METROPOLITANA
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1250, 'Alameda'
-FROM COMUNA WHERE nombre = 'Santiago' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 845, 'Portugal'
-FROM COMUNA WHERE nombre = 'Santiago' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 620, 'Av. Lo Ovalle'
-FROM COMUNA WHERE nombre = 'La Cisterna' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1480, 'Gran Avenida'
-FROM COMUNA WHERE nombre = 'La Cisterna' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 950, 'Vicuña Mackenna'
-FROM COMUNA WHERE nombre = 'La Florida' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 2145, 'Walker Martínez'
-FROM COMUNA WHERE nombre = 'La Florida' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 730, 'Santa Rosa'
-FROM COMUNA WHERE nombre = 'La Granja' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1685, 'Américo Vespucio'
-FROM COMUNA WHERE nombre = 'La Granja' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 580, 'Av. Concha y Toro'
-FROM COMUNA WHERE nombre = 'Puente Alto' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1420, 'Av. Gabriela'
-FROM COMUNA WHERE nombre = 'Puente Alto' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 850, 'Av. México'
-FROM COMUNA WHERE nombre = 'Recoleta' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1255, 'Einstein'
-FROM COMUNA WHERE nombre = 'Recoleta' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 650, 'Pajaritos'
-FROM COMUNA WHERE nombre = 'Maipú' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1830, 'Tres Poniente'
-FROM COMUNA WHERE nombre = 'Maipú' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 420, 'Irarrázaval'
-FROM COMUNA WHERE nombre = 'Ñuñoa' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 875, 'Pedro de Valdivia'
-FROM COMUNA WHERE nombre = 'Ñuñoa' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 720, 'Providencia'
-FROM COMUNA WHERE nombre = 'Providencia' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1180, 'Manuel Montt'
-FROM COMUNA WHERE nombre = 'Providencia' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 560, 'Apoquindo'
-FROM COMUNA WHERE nombre = 'Las Condes' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1540, 'Manquehue'
-FROM COMUNA WHERE nombre = 'Las Condes' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 850, 'Américo Vespucio'
-FROM COMUNA WHERE nombre = 'Pudahuel' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1720, 'San Pablo'
-FROM COMUNA WHERE nombre = 'Pudahuel' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 640, 'Av. El Salto'
-FROM COMUNA WHERE nombre = 'Huechuraba' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1325, 'Santa Clara'
-FROM COMUNA WHERE nombre = 'Huechuraba' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 485, 'Gran Avenida'
-FROM COMUNA WHERE nombre = 'San Miguel' AND id_region = 13;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1160, 'Departamental'
-FROM COMUNA WHERE nombre = 'San Miguel' AND id_region = 13;
-
--- REGIÓN DE O'HIGGINS
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 650, 'O Carrol'
-FROM COMUNA WHERE nombre = 'Rancagua' AND id_region = 6;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1240, 'Alameda'
-FROM COMUNA WHERE nombre = 'Rancagua' AND id_region = 6;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 580, 'República'
-FROM COMUNA WHERE nombre = 'San Fernando' AND id_region = 6;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 940, 'Manuel Rodríguez'
-FROM COMUNA WHERE nombre = 'San Fernando' AND id_region = 6;
-
--- REGIÓN DEL MAULE
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 720, '1 Norte'
-FROM COMUNA WHERE nombre = 'Talca' AND id_region = 7;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1350, '2 Sur'
-FROM COMUNA WHERE nombre = 'Talca' AND id_region = 7;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 485, 'Prat'
-FROM COMUNA WHERE nombre = 'Curicó' AND id_region = 7;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 980, 'Alameda'
-FROM COMUNA WHERE nombre = 'Curicó' AND id_region = 7;
-
--- REGIÓN DE ÑUBLE
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 620, '5 de Abril'
-FROM COMUNA WHERE nombre = 'Chillán' AND id_region = 16;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1145, 'O Higgins'
-FROM COMUNA WHERE nombre = 'Chillán' AND id_region = 16;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 735, 'Baquedano'
-FROM COMUNA WHERE nombre = 'San Carlos' AND id_region = 16;
-
--- REGIÓN DEL BIOBÍO
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 850, 'O Higgins'
-FROM COMUNA WHERE nombre = 'Concepción' AND id_region = 8;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1260, 'Los Carrera'
-FROM COMUNA WHERE nombre = 'Concepción' AND id_region = 8;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 540, 'Colón'
-FROM COMUNA WHERE nombre = 'Talcahuano' AND id_region = 8;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 980, 'Hualpén'
-FROM COMUNA WHERE nombre = 'Hualpén' AND id_region = 8;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 620, 'Pedro Stark'
-FROM COMUNA WHERE nombre = 'Los Ángeles' AND id_region = 8;
-
--- REGIÓN DE LA ARAUCANÍA
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 750, 'Alemania'
-FROM COMUNA WHERE nombre = 'Temuco' AND id_region = 9;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1320, 'Av. Caupolicán'
-FROM COMUNA WHERE nombre = 'Temuco' AND id_region = 9;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 480, 'O Higgins'
-FROM COMUNA WHERE nombre = 'Villarrica' AND id_region = 9;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 920, 'Pedro de Valdivia'
-FROM COMUNA WHERE nombre = 'Angol' AND id_region = 9;
-
--- REGIÓN DE LOS RÍOS
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 620, 'Picarte'
-FROM COMUNA WHERE nombre = 'Valdivia' AND id_region = 14;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1180, 'Ramón Picarte'
-FROM COMUNA WHERE nombre = 'Valdivia' AND id_region = 14;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 450, 'Esmeralda'
-FROM COMUNA WHERE nombre = 'La Unión' AND id_region = 14;
-
--- REGIÓN DE LOS LAGOS
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 750, 'Antonio Varas'
-FROM COMUNA WHERE nombre = 'Puerto Montt' AND id_region = 10;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1240, 'Urmeneta'
-FROM COMUNA WHERE nombre = 'Puerto Montt' AND id_region = 10;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 680, 'San Francisco'
-FROM COMUNA WHERE nombre = 'Puerto Varas' AND id_region = 10;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 930, 'Ramírez'
-FROM COMUNA WHERE nombre = 'Osorno' AND id_region = 10;
-
--- REGIÓN DE AYSÉN
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 520, 'Baquedano'
-FROM COMUNA WHERE nombre = 'Coyhaique' AND id_region = 11;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 845, 'Prat'
-FROM COMUNA WHERE nombre = 'Coyhaique' AND id_region = 11;
-
--- REGIÓN DE MAGALLANES
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 620, 'Bories'
-FROM COMUNA WHERE nombre = 'Punta Arenas' AND id_region = 12;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 1140, 'José Menéndez'
-FROM COMUNA WHERE nombre = 'Punta Arenas' AND id_region = 12;
-
-INSERT INTO DIRECCION (id_comuna, nro, calle)
-SELECT id_comuna, 385, 'Bulnes'
-FROM COMUNA WHERE nombre = 'Puerto Natales' AND id_region = 12;
-
-
-COMMIT;
-
-
-
+commit;
 
 
 --=========================
 --POBL. DESTINATARIO:
 --=========================
-TRUNCATE TABLE DESTINATARIO;
 
 INSERT INTO DESTINATARIO
 (id_direccion, numrut, dvrut, pnombre, snombre, appaterno, apmaterno)
@@ -1187,7 +925,7 @@ INSERT INTO DESTINATARIO
 VALUES (22, '19765432', 'K', 'Sofía', 'Victoria', 'Parra', 'Miranda');
 
 INSERT INTO DESTINATARIO
-(id_direccion, numrut, dvrut, pnombre, snombre, appaterno, appaterno)
+(id_direccion, numrut, dvrut, pnombre, snombre, appaterno, apmaterno)
 VALUES (23, '18543276', '1', 'Benjamín', 'Antonio', 'Yáñez', 'Godoy');
 
 INSERT INTO DESTINATARIO
@@ -1507,7 +1245,6 @@ COMMIT;
 --=========================
 --POBL. MARCA_VEHICULO:
 --=========================
-TRUNCATE TABLE MARCA_VEHICULO;
 
 -- Inserción de marcas de vehículos idóneas para delivery y logística
 INSERT INTO MARCA_VEHICULO (marca) VALUES ('Peugeot');        -- Partner, Expert, Boxer
@@ -1538,7 +1275,6 @@ COMMIT;
 --=========================
 --POBL. MODELO_VEHICULO:
 --=========================
-TRUNCATE TABLE MODELO_VEHICULO;
 
 -- PEUGEOT (id_marca = 1)
 INSERT INTO MODELO_VEHICULO (id_marca, modelo) VALUES (1, 'Partner');
@@ -1625,7 +1361,6 @@ COMMIT;
 --=========================
 --POBL. TIPO_VEHICULO:
 --=========================
-TRUNCATE TABLE TIPO_VEHICULO;
 
 -- Inserción de tipos de vehículos utilizados para delivery y logística
 INSERT INTO TIPO_VEHICULO (nombre) VALUES ('Furgón Pequeño');    -- Ej: Peugeot Partner, Citroën Berlingo, Fiorino
@@ -1644,7 +1379,6 @@ COMMIT;
 --=========================
 --POBL. ESTADO_VEHICULO:
 --=========================
-TRUNCATE TABLE ESTADO_VEHICULO;
 
 -- Inserción de estados para la gestión de flota de vehículos
 INSERT INTO ESTADO_VEHICULO (estado) VALUES ('Disponible'); --listo para ser asignado a un reparto.
@@ -1663,7 +1397,6 @@ COMMIT;
 --=========================
 --POBL. VEHICULO:
 --=========================
-TRUNCATE TABLE VEHICULO;
 
 -- INSERCIÓN DE FLOTA OPERATIVA (300 VEHÍCULOS)
 
@@ -1753,7 +1486,6 @@ COMMIT;
 --=========================
 --POBL. ESTADO_REPARTIDOR:
 --=========================
-TRUNCATE TABLE ESTADO_REPARTIDOR;
 
 INSERT INTO ESTADO_REPARTIDOR (estado) VALUES ('Disponible');
 INSERT INTO ESTADO_REPARTIDOR (estado) VALUES ('En ruta');
@@ -1769,7 +1501,6 @@ COMMIT;
 --=========================
 --POBL. REPARTIDOR:
 --=========================
-TRUNCATE TABLE REPARTIDOR;
 
 INSERT INTO REPARTIDOR VALUES (DEFAULT, 1, '18000000', '3', 'Juan', 'Carlos', 'González', 'Pérez', '912345678');
 INSERT INTO REPARTIDOR VALUES (DEFAULT, 1, '18073123', '7', 'María', 'José', 'Rodríguez', 'Soto', '923456781');
@@ -1902,7 +1633,6 @@ COMMIT;
 --=========================
 --POBL. RUTA:
 --=========================
-TRUNCATE TABLE RUTA;
 
 INSERT INTO RUTA VALUES (DEFAULT, 1, 1, DATE '2026-08-01');
 INSERT INTO RUTA VALUES (DEFAULT, 2, 2, DATE '2026-08-01');
@@ -1970,7 +1700,7 @@ INSERT INTO RUTA VALUES (DEFAULT, 58, 58, DATE '2026-08-29');
 INSERT INTO RUTA VALUES (DEFAULT, 59, 59, DATE '2026-08-30');
 INSERT INTO RUTA VALUES (DEFAULT, 60, 60, DATE '2026-08-30');
 
-INSERT INTO RUTA VALUES (DEFAULT, 61, 61, DATE '2026-08-31');
+/* INSERT INTO RUTA VALUES (DEFAULT, 61, 61, DATE '2026-08-31'); -- existen solo hasta id_vehiculo 60
 INSERT INTO RUTA VALUES (DEFAULT, 62, 62, DATE '2026-08-31');
 INSERT INTO RUTA VALUES (DEFAULT, 63, 63, DATE '2026-09-01');
 INSERT INTO RUTA VALUES (DEFAULT, 64, 64, DATE '2026-09-01');
@@ -2012,7 +1742,7 @@ INSERT INTO RUTA VALUES (DEFAULT, 96, 96, DATE '2026-09-17');
 INSERT INTO RUTA VALUES (DEFAULT, 97, 97, DATE '2026-09-18');
 INSERT INTO RUTA VALUES (DEFAULT, 98, 98, DATE '2026-09-18');
 INSERT INTO RUTA VALUES (DEFAULT, 99, 99, DATE '2026-09-19');
-INSERT INTO RUTA VALUES (DEFAULT, 100, 100, DATE '2026-09-19');
+INSERT INTO RUTA VALUES (DEFAULT, 100, 100, DATE '2026-09-19'); */
 
 COMMIT;
 
@@ -2023,7 +1753,6 @@ COMMIT;
 --=========================
 --POBL. ESTADO_PEDIDO:
 --=========================
-TRUNCATE TABLE ESTADO_PEDIDO;
 
 INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Recibido');
 INSERT INTO ESTADO_PEDIDO (estado) VALUES ('En preparación');
@@ -2043,7 +1772,6 @@ COMMIT;
 --=========================
 --POBL. PRODUCTO
 --=========================
-TRUNCATE TABLE PRODUCTO;
 
 -- ALIMENTOS Y ABARROTES
 INSERT INTO PRODUCTO (nombre, descripcion) VALUES ('Arroz Grado 1 1kg', 'Arroz blanco grano largo');

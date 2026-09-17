@@ -284,6 +284,7 @@ CREATE TABLE VEHICULO
     id_estado    NUMBER(3)    NOT NULL,
     id_marca     NUMBER(3)    NOT NULL,
     id_modelo    NUMBER(3)    NOT NULL,
+    anio         DATE         NOT NULL, --Se agrega anio pensando en que la empresa gestione sus vehículos teniendo en cuenta no caer en restricción vehicular o mantenimientos extras por uso.
     patente      VARCHAR2(8)  NOT NULL,
     capacidad    NUMBER(6,2)  NOT NULL,
 

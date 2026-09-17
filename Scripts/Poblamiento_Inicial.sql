@@ -1762,6 +1762,7 @@ INSERT INTO ESTADO_PEDIDO (estado) VALUES ('En reparto');
 INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Entregado');
 INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Entrega fallida');
 INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Cancelado');
+INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Rechazado');
 
 COMMIT;
 

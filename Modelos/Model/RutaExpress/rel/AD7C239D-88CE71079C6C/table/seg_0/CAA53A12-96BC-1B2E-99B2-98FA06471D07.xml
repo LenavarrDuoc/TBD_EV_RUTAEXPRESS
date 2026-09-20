@@ -3,7 +3,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>BFEB7FE3-7E07-CDE4-DF8F-AAE8103EC14B</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
@@ -12,7 +12,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>1D1E8454-632C-840D-44F7-51E8A71DB8D9</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -24,7 +24,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>4F135A90-7BAD-AC6C-534E-0099070E7925</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -38,23 +38,12 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>158B5FA2-8D15-61E9-EF11-29AB093DE2D5</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="4A19B8F5-AF10-2D6A-C36E-978BD233704E"/>
-</indexColumnUsage>
-</ind_PK_UK>
-<ind_PK_UK id="439B8A0E-E4FB-7771-C3D4-B8FC6ADCE100" name="REGION_nombre_UN">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-17 01:26:51 UTC</createdTime>
-<generatorID>6B9856D8-B552-02DE-5CBD-A1D44E2173F3</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<indexState>Unique Constraint</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="0571D3BD-CF7D-C627-9FA5-95B332AF02DF"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

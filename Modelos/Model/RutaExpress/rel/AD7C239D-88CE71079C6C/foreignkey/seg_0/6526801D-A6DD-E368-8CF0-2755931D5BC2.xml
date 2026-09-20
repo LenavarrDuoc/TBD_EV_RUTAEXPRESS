@@ -3,13 +3,13 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-20 19:04:04 UTC</createdTime>
 <generatorID>B7E2FCEF-CA57-FF4A-A784-1A5E040E5461</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <referredTableLongName>MODELO_VEHICULO</referredTableLongName>
 <deleteRule>NO ACTION</deleteRule>
 <referredTableID>6E0AE1B2-3956-9322-FFBC-8FFCA3BE24C3</referredTableID>
 <keyObject>834048D1-C0A1-C30D-E357-C465E8D4B52E</keyObject>
 <referredKeyID>834048D1-C0A1-C30D-E357-C465E8D4B52E</referredKeyID>
-<mandatory>false</mandatory>
+<mandatory>true</mandatory>
 <refColNames>id_modelo</refColNames>
 <transferable>true</transferable>
 <rely>false</rely>

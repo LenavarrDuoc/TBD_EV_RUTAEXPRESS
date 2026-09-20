@@ -3,7 +3,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>38F7D0AA-DE56-9AEE-8493-4289D5DFA03A</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
@@ -12,7 +12,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>38A813C1-5128-43AA-FB81-7033132A4346</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -24,12 +24,12 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>90937A0D-940B-FBC6-9388-BFFDE2F9B80F</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>6</dataTypePrecision>
-<ownDataTypeParameters>,6,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -40,7 +40,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-17 01:26:51 UTC</createdTime>
 <generatorID>8DB946B4-3078-DC76-371C-C302E79895E2</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -52,7 +52,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-17 01:26:51 UTC</createdTime>
 <generatorID>EDFADA59-ED4E-6BAE-73C6-DC028B248D8E</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -60,29 +60,13 @@
 <ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="id_region" id="B3F5642E-9DCF-5F72-F77E-72983D22CCBA">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-20 19:04:04 UTC</createdTime>
-<generatorID>50429B2A-5102-EFE6-5641-778D73CB3264</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="C58A7A21-E558-9FEB-9E9F-BE138BB16119" referredColumn="6B3EEBDB-899C-9CCD-8370-F62193D3C6AD"/>
-</associations>
-</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="7ADE8936-6335-BAD6-CBA7-8F9DCC371A8C" name="DIRECCION_PK">
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>CAFB2BC5-BDAF-8033-F305-6725FC66D857</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
@@ -90,29 +74,15 @@
 <colUsage columnID="435BFE30-6B4A-9C89-DBB0-4D6C7D222861"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="59C08707-8989-69E7-25D3-1F4699E83478" name="DIRECCION_COMUNA_id_comuna_nro_calle_UN">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-17 01:26:51 UTC</createdTime>
-<generatorID>26F2D66D-74B3-6127-168D-0EAC7A15AF14</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<indexState>Unique Constraint</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="1C142786-55D1-6C13-9DE7-7711BAB369EA"/>
-<colUsage columnID="02CF715B-19A3-5C72-9B43-DF2D78A9E6C8"/>
-<colUsage columnID="F9F0844E-8AC8-5D39-2414-F648488102DA"/>
-</indexColumnUsage>
-</ind_PK_UK>
 <ind_PK_UK id="033F4A50-C3C4-5224-EC79-EDEE54800F33" name="DIRECCION_COMUNA_FK">
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>649D9D96-819A-5FC1-3166-D6E95A450C26</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="1C142786-55D1-6C13-9DE7-7711BAB369EA"/>
-<colUsage columnID="B3F5642E-9DCF-5F72-F77E-72983D22CCBA"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

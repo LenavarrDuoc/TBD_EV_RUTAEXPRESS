@@ -3,13 +3,13 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-20 19:04:04 UTC</createdTime>
 <generatorID>BFB44D0B-6CEB-FDE2-C409-E87186CB86FF</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <referredTableLongName>MARCA_VEHICULO</referredTableLongName>
 <deleteRule>NO ACTION</deleteRule>
 <referredTableID>006114BA-6775-0A95-E286-F0E29728376D</referredTableID>
 <keyObject>76919743-668A-B95E-7689-C58566995365</keyObject>
 <referredKeyID>76919743-668A-B95E-7689-C58566995365</referredKeyID>
-<mandatory>false</mandatory>
+<mandatory>true</mandatory>
 <refColNames>id_marca</refColNames>
 <transferable>true</transferable>
 <rely>false</rely>

@@ -3,7 +3,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>E32E6C93-36D8-32C3-685B-0AB4D0DBBACE</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
@@ -12,7 +12,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>353FC03A-2E8A-ED3A-90E0-E65A62D17727</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -24,12 +24,12 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>7C8ABEF4-2D0F-6BD8-001B-A52F6DF3D66E</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -40,49 +40,23 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>6D3DFFA0-73ED-BE67-A032-A116E01AD5C9</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="95CDBD38-D350-6BA8-D757-65C21C31961B" referredColumn="2682396D-927A-714A-3D1C-E51A1AEEB2A0"/>
 </associations>
 </Column>
-<Column name="patente" id="59E34901-D373-8C21-A81D-B616346CDC53">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-09 20:04:35 UTC</createdTime>
-<generatorID>2C5AD719-5532-65B3-0A54-DB54FE0FA852</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>8 CHAR</dataTypeSize>
-<ownDataTypeParameters>8 CHAR,,</ownDataTypeParameters>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
-<Column name="capacidad" id="0911E314-D551-6270-886C-722CF6113D98">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-09 20:04:35 UTC</createdTime>
-<generatorID>917CED29-6DBA-8B2A-4243-76AD976D7DCB</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>6</dataTypePrecision>
-<dataTypeScale>2</dataTypeScale>
-<ownDataTypeParameters>,6,2</ownDataTypeParameters>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
 <Column name="MODELO_VEHICULO_id_modelo" id="76B82108-6ECA-12CF-6F21-20A31427BC32">
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-20 19:04:04 UTC</createdTime>
 <generatorID>4C86EB04-A5C4-75B4-5E69-914DBE0EEA6F</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -94,13 +68,38 @@
 <colAssociation fkAssociation="6526801D-A6DD-E368-8CF0-2755931D5BC2" referredColumn="7F8D720B-4B02-B9F8-37DF-1DEB2479470C"/>
 </associations>
 </Column>
+<Column name="patente" id="59E34901-D373-8C21-A81D-B616346CDC53">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>2C5AD719-5532-65B3-0A54-DB54FE0FA852</generatorID>
+<ownerDesignName>RutaExpress</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8 CHAR</dataTypeSize>
+<ownDataTypeParameters>8 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="capacidad" id="0911E314-D551-6270-886C-722CF6113D98">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>917CED29-6DBA-8B2A-4243-76AD976D7DCB</generatorID>
+<ownerDesignName>RutaExpress</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="55693924-3021-0388-F618-65F93E700678" name="VEHICULO_PK">
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>C16DA0CC-BDCE-4BA6-2A51-8C6BBC821757</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
@@ -112,7 +111,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-17 01:26:51 UTC</createdTime>
 <generatorID>E3B27ECE-CE67-D2B6-C43A-773831D60131</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Unique Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
@@ -123,7 +122,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>F45C0701-2117-C3E5-C4D4-209B5B8BFD5F</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
@@ -134,7 +133,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>15BDEB06-04AD-5CDD-055F-D2A5AF6F3E31</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
@@ -145,7 +144,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-20 19:04:04 UTC</createdTime>
 <generatorID>B7E2FCEF-CA57-FF4A-A784-1A5E040E5461</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>

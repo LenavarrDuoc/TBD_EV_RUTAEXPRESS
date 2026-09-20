@@ -3,7 +3,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>914DE017-0000-E3C3-25C7-1E0E3AA05EA9</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
@@ -12,7 +12,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>D748471D-FE47-24D7-4778-377E4A27F31A</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -24,12 +24,12 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>791EBD6F-CC4D-84FF-3629-2615CC3DB4DF</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
-<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -40,7 +40,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>D41C711C-A1E4-C096-87C6-D8CF0E963A4B</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -52,7 +52,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>5970EDE3-A029-6B22-84D7-249F7B7EDCF3</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -64,7 +64,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>E98A759D-30C9-19D9-539C-6E6B808C2E83</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -76,7 +76,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>BCEBA922-41D7-005B-8537-79C0FF69E3A6</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -89,7 +89,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>6E105591-06E3-7A3F-2B22-B6564F90E928</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -101,24 +101,12 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>15C9AB06-D86F-2B64-4870-5CA9FF55CB6C</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>50 CHAR</dataTypeSize>
 <ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
-<Column name="id_direccion" id="B39DFF54-50AE-6C60-4FCE-AEA73E669FCB">
-<createdBy>sm0k</createdBy>
-<createdTime>2026-09-20 19:04:04 UTC</createdTime>
-<generatorID>75CC2199-08E0-5779-4CDD-FA74558FDD83</generatorID>
-<ownerDesignName>MR</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
@@ -127,20 +115,19 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>F645C1CA-10D8-998C-14E1-736592A37BF8</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="64A3721C-17CC-2E15-9D8B-0CFBCD3C874D"/>
-<colUsage columnID="B39DFF54-50AE-6C60-4FCE-AEA73E669FCB"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="EE0C0005-FD8C-198D-A9D7-A8CB9F993248" name="DESTINATARIO_numrut_UN">
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-17 01:26:51 UTC</createdTime>
 <generatorID>85714D84-2354-B004-AB51-4937B1EB0AEB</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Unique Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
@@ -151,7 +138,7 @@
 <createdBy>sm0k</createdBy>
 <createdTime>2026-09-09 20:04:35 UTC</createdTime>
 <generatorID>34E425FE-1C36-225A-83E9-C23C0D0826B3</generatorID>
-<ownerDesignName>MR</ownerDesignName>
+<ownerDesignName>RutaExpress</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>

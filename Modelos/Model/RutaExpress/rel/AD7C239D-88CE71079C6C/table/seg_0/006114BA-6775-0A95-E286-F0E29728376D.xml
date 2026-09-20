@@ -1,0 +1,61 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="006114BA-6775-0A95-E286-F0E29728376D" name="MARCA_VEHICULO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>9DB4B034-329F-6636-8D7C-51B387160596</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_marca" id="7CD98B67-1110-FDAE-EB9A-58FA5507E776">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>9781C91D-075B-473A-A39C-006946F3F345</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="5EE6878E-B265-BBD8-FA85-9BCDA1453E50">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>BF5BD653-0C0F-5E83-E18A-028C63DB3F69</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="76919743-668A-B95E-7689-C58566995365" name="MARCA_VEHICULO_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>FF83B799-221C-FD5C-1944-AD15FA0C8C09</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7CD98B67-1110-FDAE-EB9A-58FA5507E776"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="05C21393-6264-688B-F4D5-739176E0B508" name="MARCA_VEHICULO_marca_UN">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>05DFAA11-A69F-9D61-9458-89FC9D9010D9</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5EE6878E-B265-BBD8-FA85-9BCDA1453E50"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

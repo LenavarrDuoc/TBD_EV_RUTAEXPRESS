@@ -1,0 +1,78 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6E0AE1B2-3956-9322-FFBC-8FFCA3BE24C3" name="MODELO_VEHICULO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>E4AB5544-FAF1-4796-9167-F087C19705CA</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_modelo" id="7F8D720B-4B02-B9F8-37DF-1DEB2479470C">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>BA007A39-43DB-C060-A5A4-37DB78D9AF8E</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="modelo" id="4BCFB497-AD3A-8E7B-261C-64DDEDA11428">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>29DAFEC4-CF44-2120-AC1C-D69FCAE6CD75</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MARCA_VEHICULO_id_marca" id="2CDC9BB7-BAF5-7C81-B967-C78218469C00">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>280A8458-7338-154F-6575-4CD6AE60A9A6</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="21E0F667-64F2-2ADB-8233-FECD877D2DDE" referredColumn="7CD98B67-1110-FDAE-EB9A-58FA5507E776"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="834048D1-C0A1-C30D-E357-C465E8D4B52E" name="MODELO_VEHICULO_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>0990A8CE-3AEC-BC3C-E79F-A54FD19DC4EC</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7F8D720B-4B02-B9F8-37DF-1DEB2479470C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2946FDF4-A9AC-9DA5-C085-6B395E8B758B" name="MODELO_VEHICULO_MARCA_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>BFB44D0B-6CEB-FDE2-C409-E87186CB86FF</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2CDC9BB7-BAF5-7C81-B967-C78218469C00"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

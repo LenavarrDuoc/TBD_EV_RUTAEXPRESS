@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D35BC3F0-E5D8-0139-AAA5-C77337A4C779" name="REP_PEDIDOS_CANCELADOS">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>3B33BB42-78FD-10B5-8824-C20336B2867F</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_reporte" id="10DA29D8-5299-FB7A-5CF1-D117293FCC19">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>381534CD-D3AD-414A-69A3-6637901A966A</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PEDIDO_id_pedido" id="BDC2AFD5-7C90-F774-FBDC-25F439D5DE15">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>3CD4F3D5-C4F4-0F66-3FAD-24F9001487B2</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AD415855-1755-3398-B399-991E050B77CC" referredColumn="2E923640-A2B5-B6B6-9F41-46290DCE3E8E"/>
+</associations>
+</Column>
+<Column name="fecha_reporte" id="4B6AE77F-A57D-07F3-F02F-A3122F3DB7CF">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>76441469-566E-6931-EB89-969713304F3F</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="motivo_cancelacion" id="E6CB4F68-E385-B679-DD91-17148B46E491">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>E2B8787C-52D3-3858-E33C-88C61B55C956</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>250 CHAR</dataTypeSize>
+<ownDataTypeParameters>250 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cancelado_por" id="2F9FB0E5-1F7B-5AB6-6C90-B99B3323B393">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>CF5B979D-3DD9-7028-E032-43A62F4C06F9</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="observacion" id="455CCE19-761D-2391-D801-7333509B11CC">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>0A3B59D8-9F81-5833-C4B8-675FF1ED6922</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500 CHAR</dataTypeSize>
+<ownDataTypeParameters>500 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D5521C2A-A47D-AD08-C873-C4D153F4BEEA" name="REP_PEDIDOS_CANCELADOS_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>A343FE8A-BFF8-BA71-168E-3ABE5AAE0F4D</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="10DA29D8-5299-FB7A-5CF1-D117293FCC19"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="58131022-7AD3-CC09-CAEC-C7EEFBABB2A8" name="REP_PEDIDOS_CANCELADOS_PEDIDO_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>FADD4DC3-0197-3D51-2392-3BAD2EE02581</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BDC2AFD5-7C90-F774-FBDC-25F439D5DE15"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

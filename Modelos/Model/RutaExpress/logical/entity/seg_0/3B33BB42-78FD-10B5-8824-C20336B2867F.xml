@@ -1,0 +1,114 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="3B33BB42-78FD-10B5-8824-C20336B2867F" name="REP_PEDIDOS_CANCELADOS">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:16:39 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_reporte" id="381534CD-D3AD-414A-69A3-6637901A966A">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:17:51 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_pedido" id="3CD4F3D5-C4F4-0F66-3FAD-24F9001487B2">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:22:13 UTC</createdTime>
+<generatorID>FADD4DC3-0197-3D51-2392-3BAD2EE02581</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>D6157DB3-6FDA-421B-56C2-166CB5BBB61B</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_reporte" id="76441469-566E-6931-EB89-969713304F3F">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:17:01 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="motivo_cancelacion" id="E2B8787C-52D3-3858-E33C-88C61B55C956">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:17:03 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>250 CHAR</dataTypeSize>
+<ownDataTypeParameters>250 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cancelado_por" id="CF5B979D-3DD9-7028-E032-43A62F4C06F9">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:17:08 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="observacion" id="0A3B59D8-9F81-5833-C4B8-675FF1ED6922">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:17:38 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500 CHAR</dataTypeSize>
+<ownDataTypeParameters>500 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="A343FE8A-BFF8-BA71-168E-3ABE5AAE0F4D" name="REP_PEDIDOS_CANCELADOS PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:18:00 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>381534CD-D3AD-414A-69A3-6637901A966A</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

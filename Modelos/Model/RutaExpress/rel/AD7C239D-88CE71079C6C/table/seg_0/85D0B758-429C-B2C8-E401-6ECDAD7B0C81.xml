@@ -1,0 +1,105 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="85D0B758-429C-B2C8-E401-6ECDAD7B0C81" name="RUTA">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>9A7CEA2F-5AC2-E5B4-0F14-9B49579CA0A4</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_ruta" id="85182286-B3D7-BBD3-99E9-0B61A115CCAC">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>24D1C25A-68A0-A73B-0D98-CB06D4104202</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="REPARTIDOR_id_repartidor" id="EEF9D9CD-6C84-7BAF-B2B0-35352184BF47">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>47E36F02-8890-2801-B768-4234B986E3BB</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C110FD41-7637-39C2-FE9E-394BC141AC69" referredColumn="3726186A-C5C4-1E87-E886-220337B86956"/>
+</associations>
+</Column>
+<Column name="VEHICULO_id_vehiculo" id="3237D70F-8C03-DA62-074F-0A8BF52BC3BD">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>2298A8BB-6D95-2EEA-0D06-DBB7FCC1B48C</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="1B1A0276-E500-54CB-DEF3-1E49D47CF0CE" referredColumn="F1CB7109-AC04-E405-729E-A80F656B4D6D"/>
+</associations>
+</Column>
+<Column name="fecha_ruta" id="3D7FF70A-A702-B447-791D-54CC1580B82E">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>FBC5FBAB-D914-ABFF-0477-81D504354443</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D3211DC4-6256-6C01-30EA-1F26E6AE0A7A" name="RUTA_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>8D60B110-E95B-F959-1F99-42F53613437B</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="85182286-B3D7-BBD3-99E9-0B61A115CCAC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="86A48EFC-E90E-1AF5-DEE7-D21F4CB57F1A" name="RUTA_REPARTIDOR_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>61D51C09-9A07-5760-8F37-F0BA72282F3C</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EEF9D9CD-6C84-7BAF-B2B0-35352184BF47"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AAEB6914-6AAF-170E-A6FA-F753F6EA1760" name="RUTA_VEHICULO_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>54545547-1697-EAE0-FCDD-618587784E27</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3237D70F-8C03-DA62-074F-0A8BF52BC3BD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

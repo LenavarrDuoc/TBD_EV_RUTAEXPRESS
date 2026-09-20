@@ -1,0 +1,61 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C592E48D-74A8-CBF8-279B-9F0A09C4F30B" name="ESTADO_VEHICULO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>42D126EF-A27B-2438-CACD-FD151814D4F3</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_estado" id="2682396D-927A-714A-3D1C-E51A1AEEB2A0">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>9847B85B-047C-648E-0343-AECF1654F642</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="C29B6756-F314-00D8-393D-A5BC04425A74">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>0573015E-BB5C-8668-E1FA-C7F19F0D1CCC</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="FFAA1C76-509C-B40D-7490-F320FD35BD2A" name="ESTADO_VEHICULO_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>D858CE89-DBFA-DDF9-4024-83B1BF79FA16</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2682396D-927A-714A-3D1C-E51A1AEEB2A0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="86D972B2-7DF4-0E51-688C-ED66AD0CD14C" name="ESTADO_VEHICULO_estado_UN">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>8735AB67-F379-E215-6E68-3D6F892ADDA1</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C29B6756-F314-00D8-393D-A5BC04425A74"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

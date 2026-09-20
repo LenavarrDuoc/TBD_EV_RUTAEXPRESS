@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E4AB5544-FAF1-4796-9167-F087C19705CA" name="MODELO_VEHICULO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:45:42 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_modelo" id="BA007A39-43DB-C060-A5A4-37DB78D9AF8E">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:46:01 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="modelo" id="29DAFEC4-CF44-2120-AC1C-D69FCAE6CD75">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:46:17 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_marca" id="280A8458-7338-154F-6575-4CD6AE60A9A6">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:48:14 UTC</createdTime>
+<generatorID>BFB44D0B-6CEB-FDE2-C409-E87186CB86FF</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>9781C91D-075B-473A-A39C-006946F3F345</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="0990A8CE-3AEC-BC3C-E79F-A54FD19DC4EC" name="MODELO PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:46:30 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>BA007A39-43DB-C060-A5A4-37DB78D9AF8E</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

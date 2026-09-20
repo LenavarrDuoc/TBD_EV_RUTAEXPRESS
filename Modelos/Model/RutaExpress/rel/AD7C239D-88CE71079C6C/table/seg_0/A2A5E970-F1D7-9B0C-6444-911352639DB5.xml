@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A2A5E970-F1D7-9B0C-6444-911352639DB5" name="REP_PEDIDOS_ENTREGADOS">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>C7F3879A-3EE3-68CB-2670-CF17A69AFD33</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_reporte" id="2C9892EE-B244-E94D-6B22-472465DBD662">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>DA2408EE-B099-2F76-3E6F-E427D75A0445</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PEDIDO_id_pedido" id="099A3D80-C54D-59AC-E6C3-C2A2F6A347E4">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>ACBA29B4-BC20-461B-C315-B9BE81008550</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D69C97E8-0604-26A9-4B8F-74A51136CE16" referredColumn="2E923640-A2B5-B6B6-9F41-46290DCE3E8E"/>
+</associations>
+</Column>
+<Column name="fecha_reporte" id="1BA8B537-40BF-EEAD-C2C8-738425593AAD">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>2BC98092-16F6-B88F-12B5-CDAD5EF9A96B</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="recibido_por" id="D38E4CED-070D-1A1F-7488-8D326161CB0B">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>7985B469-B9EE-5D92-FFEB-F29A1B611981</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100 CHAR</dataTypeSize>
+<ownDataTypeParameters>100 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="conformidad" id="CBEAAEEE-E531-837C-EDF4-C5E9710F4DB4">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>098CAB67-A6F3-D9EA-AF3F-DE55F81F64AF</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2 CHAR</dataTypeSize>
+<ownDataTypeParameters>2 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="observacion" id="29138BA7-7171-BA1E-CA14-7A5FFE1C04B7">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>948FB1A8-59ED-B4EC-5778-792859FDB67E</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500 CHAR</dataTypeSize>
+<ownDataTypeParameters>500 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B5B8C473-5857-4488-96F4-E5814C08F936" name="REP_PEDIDOS_ENTREGADOS_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>AAF47DD4-E295-B26F-AC2B-6C8A12AC97B6</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2C9892EE-B244-E94D-6B22-472465DBD662"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B6AB853B-1373-A840-2C8B-A305E2D7B45C" name="REP_PEDIDOS_ENTREGADOS_PEDIDO_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>D8F109FE-29ED-28F1-7EA4-EA460E16DF65</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="099A3D80-C54D-59AC-E6C3-C2A2F6A347E4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

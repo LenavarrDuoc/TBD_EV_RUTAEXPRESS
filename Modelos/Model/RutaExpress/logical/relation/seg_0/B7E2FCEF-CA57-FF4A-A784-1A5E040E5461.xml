@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_34" directorySegmentName="seg_0" id="B7E2FCEF-CA57-FF4A-A784-1A5E040E5461">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:47:53 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<sourcePk>0990A8CE-3AEC-BC3C-E79F-A54FD19DC4EC</sourcePk>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>E4AB5544-FAF1-4796-9167-F087C19705CA</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>E32E6C93-36D8-32C3-685B-0AB4D0DBBACE</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

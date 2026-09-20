@@ -127,10 +127,7 @@ CREATE TABLE PRODUCTO
     descripcion  VARCHAR2(1000 CHAR),
 
     CONSTRAINT pk_producto
-        PRIMARY KEY (id_producto),
-
-    CONSTRAINT uk_producto
-        UNIQUE (nombre)
+        PRIMARY KEY (id_producto)
 );
 
 
@@ -246,10 +243,7 @@ CREATE TABLE MARCA_VEHICULO
     marca     VARCHAR2(50 CHAR) NOT NULL,
 
     CONSTRAINT pk_marca_vehiculo
-        PRIMARY KEY (id_marca),
-
-    CONSTRAINT uk_marca_vehiculo
-        UNIQUE (marca)
+        PRIMARY KEY (id_marca)
 );
 
 

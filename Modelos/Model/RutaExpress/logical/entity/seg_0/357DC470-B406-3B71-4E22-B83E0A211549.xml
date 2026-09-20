@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="357DC470-B406-3B71-4E22-B83E0A211549" name="HISTORIAL">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:16:14 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_historial" id="73533D00-3DE4-BD6C-5AE9-45671F5D7FFA">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:02:32 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_pedido" id="56683095-7411-8166-474E-304243C04385">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:07:44 UTC</createdTime>
+<generatorID>74D69F22-A55F-1E83-D11C-D361338404A7</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>D6157DB3-6FDA-421B-56C2-166CB5BBB61B</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="operacion" id="6EF847F4-2AD7-921E-D2FD-6A39D7D3900A">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:02:51 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100 CHAR</dataTypeSize>
+<ownDataTypeParameters>100 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="BBA190AD-A8DD-1814-99C9-A9F0F50348AE" name="HISTORIAL PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:03:06 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>73533D00-3DE4-BD6C-5AE9-45671F5D7FFA</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

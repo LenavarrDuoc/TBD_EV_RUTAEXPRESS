@@ -1,0 +1,162 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A3BCCD5A-6391-A25D-8F3A-F4EA281EE447" name="DESTINATARIO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>914DE017-0000-E3C3-25C7-1E0E3AA05EA9</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_destinatario" id="64A3721C-17CC-2E15-9D8B-0CFBCD3C874D">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>D748471D-FE47-24D7-4778-377E4A27F31A</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DIRECCION_id_direccion" id="0F6ADFBD-7C78-BE2B-6BAD-F36B87A532B1">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>791EBD6F-CC4D-84FF-3629-2615CC3DB4DF</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="57FCDB9C-EF20-A12C-B6AF-75C02603988B" referredColumn="435BFE30-6B4A-9C89-DBB0-4D6C7D222861"/>
+</associations>
+</Column>
+<Column name="numrut" id="501D6C28-FD92-7A1F-8EBD-D434B3525892">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>D41C711C-A1E4-C096-87C6-D8CF0E963A4B</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8 CHAR</dataTypeSize>
+<ownDataTypeParameters>8 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dvrut" id="5EA9FB5C-7DC8-45F6-B44D-A61C0225B6DA">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>5970EDE3-A029-6B22-84D7-249F7B7EDCF3</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1 CHAR</dataTypeSize>
+<ownDataTypeParameters>1 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="pnombre" id="9F8E15AC-76B4-4DAA-3C8B-7F7D6F796F09">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>E98A759D-30C9-19D9-539C-6E6B808C2E83</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="snombre" id="009756AD-B471-602C-A060-6A22A6A234FA">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>BCEBA922-41D7-005B-8537-79C0FF69E3A6</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="appaterno" id="4B99D697-BBCD-6C33-3220-703F21339451">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>6E105591-06E3-7A3F-2B22-B6564F90E928</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="apmaterno" id="749F611B-2FEA-4DF4-F783-457939469144">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>15C9AB06-D86F-2B64-4870-5CA9FF55CB6C</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_direccion" id="B39DFF54-50AE-6C60-4FCE-AEA73E669FCB">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 19:04:04 UTC</createdTime>
+<generatorID>75CC2199-08E0-5779-4CDD-FA74558FDD83</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C5EAEB3F-F7FC-11ED-E368-3A4A1BC50C0F" name="DESTINATARIO_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>F645C1CA-10D8-998C-14E1-736592A37BF8</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="64A3721C-17CC-2E15-9D8B-0CFBCD3C874D"/>
+<colUsage columnID="B39DFF54-50AE-6C60-4FCE-AEA73E669FCB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="EE0C0005-FD8C-198D-A9D7-A8CB9F993248" name="DESTINATARIO_numrut_UN">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:26:51 UTC</createdTime>
+<generatorID>85714D84-2354-B004-AB51-4937B1EB0AEB</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="501D6C28-FD92-7A1F-8EBD-D434B3525892"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="03D9BD03-8DB3-337D-2B33-2D0972FB8720" name="DESTINATARIO_DIRECCION_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>34E425FE-1C36-225A-83E9-C23C0D0826B3</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0F6ADFBD-7C78-BE2B-6BAD-F36B87A532B1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,77 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="18ADD054-00E6-201B-2065-4DDE33D95F16" name="DETALLE_PEDIDO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:15:55 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_pedido" id="13CCB19A-CF5F-DA07-B8B5-A816927F9481">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:06:00 UTC</createdTime>
+<generatorID>BA1BAA3B-ED11-D1E9-7AED-B581C4222C48</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>D6157DB3-6FDA-421B-56C2-166CB5BBB61B</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_producto" id="05522830-3445-6101-A263-507C7960FC4E">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 17:25:20 UTC</createdTime>
+<generatorID>8602762B-34E4-2358-59C5-E131AF325037</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>EE1FADD4-EAF9-28B4-A76A-46AFE12ECF8C</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cantidad" id="051605B7-ADA7-505A-3B2B-AF42ABEE6EA4">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:01:57 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="834CD456-15AE-7FC1-8F10-4AACE4509BCB" name="DETALLE_PEDIDO PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:02:00 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>13CCB19A-CF5F-DA07-B8B5-A816927F9481</attributeRef>
+<attributeRef>05522830-3445-6101-A263-507C7960FC4E</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,162 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="22D5170B-4A6C-BD02-77A3-3B32795443E6" name="PEDIDO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:15:52 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_pedido" id="D6157DB3-6FDA-421B-56C2-166CB5BBB61B">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:59:13 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_estado" id="9B8A04A8-3FCD-3DAC-C53A-D6953E18A591">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:07:24 UTC</createdTime>
+<generatorID>0DB6676E-752C-B97F-C879-184886578EB5</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>21BD2416-FED6-3992-7E7E-B9A6E853E9D6</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_cliente" id="C4B31D62-CB4A-4982-5CB3-DAD4E4791486">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:05:45 UTC</createdTime>
+<generatorID>5CB345E8-F7C9-FE38-C5F4-F505256553B8</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>60A575A3-39F3-C2C3-F14E-AD9CBA49D575</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_destinatario" id="C08FBE90-6086-DDD5-0BFF-61DC1F4AC94A">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:39:42 UTC</createdTime>
+<generatorID>E1E8F020-95C8-CCD6-A193-0403AF906E87</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>D748471D-FE47-24D7-4778-377E4A27F31A</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_ruta" id="40475827-674F-65E7-641A-680EDF0A9C41">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 22:06:57 UTC</createdTime>
+<generatorID>4BEBC67E-8A1A-EC3E-F412-A5C5B56C9CC0</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>24D1C25A-68A0-A73B-0D98-CB06D4104202</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_recepcion" id="02462485-FBA8-9DD5-2F0C-5E1EE4FCE7B5">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:59:24 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_comprometida" id="57BFFDD0-1890-ADD4-9432-537D42480352">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:59:27 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_entrega" id="79658D48-182F-24F9-29F3-443980BA1253">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:59:31 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_direccion" id="D5DAA096-5361-F266-4C91-09482580D59D">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-20 18:43:31 UTC</createdTime>
+<generatorID>E1E8F020-95C8-CCD6-A193-0403AF906E87</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>75CC2199-08E0-5779-4CDD-FA74558FDD83</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="5FFDC1E5-B976-8A56-08C9-9D56BDC048C5" name="PEDIDO PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-02 21:59:56 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D6157DB3-6FDA-421B-56C2-166CB5BBB61B</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

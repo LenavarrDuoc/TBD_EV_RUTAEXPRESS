@@ -1,0 +1,154 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="914DE017-0000-E3C3-25C7-1E0E3AA05EA9" name="DESTINATARIO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 18:42:51 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_destinatario" id="D748471D-FE47-24D7-4778-377E4A27F31A">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:32:44 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="numrut" id="D41C711C-A1E4-C096-87C6-D8CF0E963A4B">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:33:38 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8 CHAR</dataTypeSize>
+<ownDataTypeParameters>8 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dvrut" id="5970EDE3-A029-6B22-84D7-249F7B7EDCF3">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:33:43 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1 CHAR</dataTypeSize>
+<ownDataTypeParameters>1 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="pnombre" id="E98A759D-30C9-19D9-539C-6E6B808C2E83">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:33:01 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="snombre" id="BCEBA922-41D7-005B-8537-79C0FF69E3A6">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:33:35 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="appaterno" id="6E105591-06E3-7A3F-2B22-B6564F90E928">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:34:34 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="apmaterno" id="15C9AB06-D86F-2B64-4870-5CA9FF55CB6C">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:34:37 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_direccion" id="75CC2199-08E0-5779-4CDD-FA74558FDD83">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 02:11:47 UTC</createdTime>
+<generatorID>34E425FE-1C36-225A-83E9-C23C0D0826B3</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<referedAttribute>38A813C1-5128-43AA-FB81-7033132A4346</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="F645C1CA-10D8-998C-14E1-736592A37BF8" name="DESTINATARIO PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:33:00 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<newElementsIDs>D748471D-FE47-24D7-4778-377E4A27F31A,34E425FE-1C36-225A-83E9-C23C0D0826B3</newElementsIDs>
+<usedAttributes>
+<attributeRef>D748471D-FE47-24D7-4778-377E4A27F31A</attributeRef>
+<attributeRef>75CC2199-08E0-5779-4CDD-FA74558FDD83</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="85714D84-2354-B004-AB51-4937B1EB0AEB" name="Key_2">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:02:39 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<newElementsIDs>D41C711C-A1E4-C096-87C6-D8CF0E963A4B</newElementsIDs>
+<usedAttributes>
+<attributeRef>D41C711C-A1E4-C096-87C6-D8CF0E963A4B</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

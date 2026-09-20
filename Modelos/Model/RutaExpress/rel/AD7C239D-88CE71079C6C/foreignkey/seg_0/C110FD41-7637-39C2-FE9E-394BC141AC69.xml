@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="C110FD41-7637-39C2-FE9E-394BC141AC69" containerWithKeyObject="85D0B758-429C-B2C8-E401-6ECDAD7B0C81" localFKIndex="86A48EFC-E90E-1AF5-DEE7-D21F4CB57F1A" name="RUTA_REPARTIDOR_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>61D51C09-9A07-5760-8F37-F0BA72282F3C</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<referredTableLongName>REPARTIDOR</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>8AC94BBF-7294-D7A5-4E79-0CBFA56D0DD0</referredTableID>
+<keyObject>2A20BA08-EA21-6492-CAD0-B8E701566DEE</keyObject>
+<referredKeyID>2A20BA08-EA21-6492-CAD0-B8E701566DEE</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_repartidor</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

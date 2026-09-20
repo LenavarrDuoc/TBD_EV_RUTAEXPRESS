@@ -1,0 +1,89 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B0B12C58-2664-9413-89A8-7BEB3AAF5077" name="COMUNA">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>A81803FB-0C1E-1431-C0AF-CD64BD59F701</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_comuna" id="BDF663B8-89D2-8FD8-CC0E-93CEFF68EF9E">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>17C280E9-6CE9-F666-2CCC-ABA6508A08FF</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<ownDataTypeParameters>,6,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="REGION_id_region" id="6B3EEBDB-899C-9CCD-8370-F62193D3C6AD">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>5CAD0C68-0CB0-96B3-4753-0F30639E0E5A</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CFEFF23C-0ED1-B25A-D3D5-1B9BCBBC8A8B" referredColumn="4A19B8F5-AF10-2D6A-C36E-978BD233704E"/>
+</associations>
+</Column>
+<Column name="nombre" id="62D9D57B-D65A-54B4-7683-AA2781600943">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>D71BEA4D-469B-FCD5-9B50-37747893FA9A</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60 CHAR</dataTypeSize>
+<ownDataTypeParameters>60 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="CADC6AD2-F8FA-8EEA-07E7-773ACBA4C511" name="COMUNA_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>77D6BE1A-D0F9-A9FC-D2F9-D172D670CE96</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BDF663B8-89D2-8FD8-CC0E-93CEFF68EF9E"/>
+<colUsage columnID="6B3EEBDB-899C-9CCD-8370-F62193D3C6AD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="567210A9-780F-65FD-972D-DEFCBF151549" name="COMUNA__UN">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 02:17:27 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="62D9D57B-D65A-54B4-7683-AA2781600943"/>
+<colUsage columnID="6B3EEBDB-899C-9CCD-8370-F62193D3C6AD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8F65DCAF-E2AA-6325-CB5D-F2A2AC02F095" name="COMUNA_REGION_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>A00ADEA4-46D0-70D5-B59D-48E353AFAD9B</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6B3EEBDB-899C-9CCD-8370-F62193D3C6AD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

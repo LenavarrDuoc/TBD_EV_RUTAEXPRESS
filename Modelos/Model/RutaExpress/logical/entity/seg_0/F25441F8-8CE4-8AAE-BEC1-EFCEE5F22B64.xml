@@ -1,0 +1,72 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="F25441F8-8CE4-8AAE-BEC1-EFCEE5F22B64" name="TIPO_VEHICULO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 17:26:10 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_tipo" id="3C4C41E1-9B22-1B84-FBB6-2FA6B05C0C13">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 18:36:45 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="491616FD-140C-754B-DEEF-AA812C009652">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 18:36:55 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2622F078-D188-6D27-4968-AB656DE1EDAC" name="TIPO_VEHICULO PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 18:36:58 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3C4C41E1-9B22-1B84-FBB6-2FA6B05C0C13</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="5E894A8F-D1EF-AF63-0F3E-B38F65207DFB" name="Key_2">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:08:41 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<newElementsIDs>491616FD-140C-754B-DEEF-AA812C009652</newElementsIDs>
+<usedAttributes>
+<attributeRef>491616FD-140C-754B-DEEF-AA812C009652</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

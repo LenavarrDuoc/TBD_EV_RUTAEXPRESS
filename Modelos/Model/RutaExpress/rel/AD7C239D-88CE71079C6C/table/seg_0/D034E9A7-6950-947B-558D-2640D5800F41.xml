@@ -1,0 +1,93 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D034E9A7-6950-947B-558D-2640D5800F41" name="DETALLE_PEDIDO">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>18ADD054-00E6-201B-2065-4DDE33D95F16</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="PRODUCTO_id_producto" id="0D887FC5-AC96-7629-51A3-9599CA7B4877">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>05522830-3445-6101-A263-507C7960FC4E</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="8BF157A0-3251-5D08-1408-96B227FAA2E8" referredColumn="8ACE8BBA-EEFD-626A-73B2-6807135976CB"/>
+</associations>
+</Column>
+<Column name="PEDIDO_id_pedido" id="D519E66B-F493-8288-C46F-FBCE7D3389E4">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>13CCB19A-CF5F-DA07-B8B5-A816927F9481</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="DC5AB7FF-56B9-402A-8A24-671E1CFAFBD7" referredColumn="2E923640-A2B5-B6B6-9F41-46290DCE3E8E"/>
+</associations>
+</Column>
+<Column name="cantidad" id="375E5425-C1DA-DCB7-7E24-6031B1BAFF15">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>051605B7-ADA7-505A-3B2B-AF42ABEE6EA4</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="168FC227-2113-3D09-CB65-05E6BCBDBC39" name="DETALLE_PEDIDO_PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>834CD456-15AE-7FC1-8F10-4AACE4509BCB</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D519E66B-F493-8288-C46F-FBCE7D3389E4"/>
+<colUsage columnID="0D887FC5-AC96-7629-51A3-9599CA7B4877"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6332FB51-602B-4E07-42F4-6438E2EE9624" name="DETALLE_PEDIDO_PRODUCTO_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>8602762B-34E4-2358-59C5-E131AF325037</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0D887FC5-AC96-7629-51A3-9599CA7B4877"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6B74221F-D526-93CF-935A-560E20E7E270" name="DETALLE_PEDIDO_PEDIDO_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>BA1BAA3B-ED11-D1E9-7AED-B581C4222C48</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D519E66B-F493-8288-C46F-FBCE7D3389E4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,73 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="BFEB7FE3-7E07-CDE4-DF8F-AAE8103EC14B" name="REGION">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:36:46 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_region" id="1D1E8454-632C-840D-44F7-51E8A71DB8D9">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:40:22 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="4F135A90-7BAD-AC6C-534E-0099070E7925">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:40:30 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="158B5FA2-8D15-61E9-EF11-29AB093DE2D5" name="REGION PK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 19:40:30 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<newElementsIDs>1D1E8454-632C-840D-44F7-51E8A71DB8D9</newElementsIDs>
+<usedAttributes>
+<attributeRef>1D1E8454-632C-840D-44F7-51E8A71DB8D9</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="6B9856D8-B552-02DE-5CBD-A1D44E2173F3" name="NOMBRE UK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-17 01:02:51 UTC</createdTime>
+<ownerDesignName>MR</ownerDesignName>
+<engineerTo>
+<item key="AD7C239D-71AB-2A42-D358-88CE71079C6C" value="true"/>
+</engineerTo>
+<newElementsIDs>4F135A90-7BAD-AC6C-534E-0099070E7925</newElementsIDs>
+<usedAttributes>
+<attributeRef>4F135A90-7BAD-AC6C-534E-0099070E7925</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

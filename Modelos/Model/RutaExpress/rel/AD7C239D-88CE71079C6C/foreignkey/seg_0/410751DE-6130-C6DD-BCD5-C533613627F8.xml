@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="410751DE-6130-C6DD-BCD5-C533613627F8" containerWithKeyObject="B10AA9CF-FBBB-241E-C2BB-407F916E43E6" localFKIndex="413C59F6-059D-1369-2DA5-022273F8211F" name="PEDIDO_RUTA_FK">
+<createdBy>sm0k</createdBy>
+<createdTime>2026-09-09 20:04:35 UTC</createdTime>
+<generatorID>4BEBC67E-8A1A-EC3E-F412-A5C5B56C9CC0</generatorID>
+<ownerDesignName>MR</ownerDesignName>
+<referredTableLongName>RUTA</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>85D0B758-429C-B2C8-E401-6ECDAD7B0C81</referredTableID>
+<keyObject>D3211DC4-6256-6C01-30EA-1F26E6AE0A7A</keyObject>
+<referredKeyID>D3211DC4-6256-6C01-30EA-1F26E6AE0A7A</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_ruta</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

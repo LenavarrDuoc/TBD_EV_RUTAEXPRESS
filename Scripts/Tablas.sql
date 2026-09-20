@@ -461,7 +461,6 @@ CREATE TABLE REP_PEDIDOS_CANCELADOS
     fecha_recepcion     DATE  NOT NULL,
     fecha_comprometida  DATE  NOT NULL,
     fecha_entrega       DATE,
-    fecha_cancelacion   DATE DEFAULT SYSDATE  NOT NULL,
     fecha_reporte       DATE DEFAULT SYSDATE  NOT NULL,
 
     motivo_cancelacion  VARCHAR2(250 CHAR)    NOT NULL,

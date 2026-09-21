@@ -16,6 +16,7 @@ BEGIN
             RAISE_APPLICATION_ERROR(-20002, 'Error: No se pueden realizar cambios en un pedido con estado final (Entregado, Cancelado o Rechazado).');
         END IF;
     END IF;
+
     -- RN 2: Coherencia temporal de fechas
         -- Si fecha de recepción a bodega es menor a la fecha comprometida de entrega al destinatario, se levanta error artificial:
     IF :NEW.fecha_comprometida < :NEW.fecha_recepcion THEN
@@ -35,6 +36,16 @@ BEGIN
         --Autocompleta fecha de entrega al momento de la transacción:
     IF :NEW.id_estado = 6 AND :NEW.fecha_entrega IS NULL THEN
         :NEW.fecha_entrega := SYSDATE;
+    END IF;
+
+        --Si fecha de recepción es mayor a la fecha actual, se levanta error artificial:
+    IF :NEW.fecha_recepcion > SYSDATE THEN
+        RAISE_APPLICATION_ERROR(-20006, 'Error: La fecha de recepción no puede ser mayor a la fecha actual.');
+    END IF;
+
+        --Restringe completar columna fecha de entrega si se encuentra en otro estado distinto a 6 (si algún otro proceso intenta rellenarlo)
+    IF :NEW.fecha_entrega IS NOT NULL AND :NEW.id_estado <> 6 THEN
+        RAISE_APPLICATION_ERROR(-20007, 'Error: No se puede registrar fecha de entrega en un pedido que no esté en estado Entregado.');
     END IF;
 END;
 /
@@ -130,4 +141,37 @@ SELECT
     TO_CHAR(fecha_entrega, 'DD/MM/YYYY HH24:MI:SS')   AS fecha_entrega_test_autofill
 FROM PEDIDO 
 WHERE id_pedido = (SELECT MAX(id_pedido) FROM PEDIDO);
+    --Probar restricción ingresando una fecha_recepcion mayor a fecha actual de sistema al momento de ejecutar la operación:
+INSERT INTO PEDIDO (
+    id_estado, 
+    id_cliente, 
+    id_destinatario, 
+    fecha_recepcion, 
+    fecha_comprometida, 
+    fecha_entrega
+) VALUES (
+    1,                  -- Estado: Recibido
+    1, 
+    1, 
+    SYSDATE + 1,        -- Error: Recepción mañana
+    SYSDATE + 3, 
+    NULL
+);
+
+    --Probar modificación de fecha_entrega cuando id_estado es distinto a 6 = Entregado:
+INSERT INTO PEDIDO (
+    id_estado, 
+    id_cliente, 
+    id_destinatario, 
+    fecha_recepcion, 
+    fecha_comprometida, 
+    fecha_entrega
+) VALUES (
+    1,                  -- Estado: Recibido
+    1, 
+    1, 
+    SYSDATE - 1, 
+    SYSDATE + 2, 
+    SYSDATE             -- Error: Asignar fecha_entrega si id_estado != 6
+);
 */

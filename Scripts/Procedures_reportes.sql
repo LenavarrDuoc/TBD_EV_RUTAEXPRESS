@@ -12,18 +12,18 @@ BEGIN
         recibido_por,
         conformidad,
         observacion
-    )
+    ) --No inserta valores con VALUE ya que estas son inserciones de múltiples filas, las que son tomadas desde el select que puede entregar 0, 1 o más filas.
     SELECT 
         p.id_pedido,
         p.fecha_recepcion,
         p.fecha_comprometida,
-        NVL(p.fecha_entrega, SYSDATE),
-        NVL(d.pnombre || ' ' || d.appaterno, 'Destinatario Registrado'),
+        p.fecha_entrega, --estaba en NVL rellenando con sysdate en caso de nulo, pero se implementó trigger de RN que autocompleta fecha_entrega cada vez que cambie el estado de pedido a id_estado = 6 = Entregado.
+        NVL(d.pnombre || ' ' || d.appaterno, 'Destinatario Registrado'), --Debería existir "recibido_por" nullable en tabla PEDIDO, y autocompletarla con trigger de RN cuando cambie a id_estado = 6 =  Entregado.
         'SI',
         'Entrega conformada correctamente'
     FROM PEDIDO p
-    LEFT JOIN DESTINATARIO d ON p.id_destinatario = d.id_destinatario
-    WHERE p.id_estado = 6 -- Estado: Entregado
+    LEFT JOIN DESTINATARIO d ON p.id_destinatario = d.id_destinatario --Se hace left join con Destinatario para solo asegurar el intersectar pedidos con destinatarios relacionados entre sí.
+    WHERE p.id_estado = 6 -- Se filtran solo pedidos del historial que, a ese momento, prsententen id_estado = 6 = Entregado. 
       AND p.fecha_recepcion >= TRUNC(ADD_MONTHS(SYSDATE, -1), 'MM')
       AND p.fecha_recepcion <  TRUNC(SYSDATE, 'MM')
       AND NOT EXISTS (
@@ -43,7 +43,6 @@ BEGIN
         fecha_recepcion,
         fecha_comprometida,
         fecha_entrega,
-        fecha_cancelacion,
         motivo_cancelacion,
         cancelado_por,
         observacion
@@ -53,18 +52,11 @@ BEGIN
         p.fecha_recepcion,
         p.fecha_comprometida,
         p.fecha_entrega,
-        NVL(h.fecha_cancelacion, SYSDATE),
         'Cancelación de orden solicitada',
         'Cliente / Sistema',
         'Pedido anulado en el ciclo operativo'
     FROM PEDIDO p
-    LEFT JOIN (
-        SELECT id_pedido, MAX(fecha) AS fecha_cancelacion 
-        FROM HISTORIAL 
-        WHERE id_estado = 8 -- Estado: Cancelado
-        GROUP BY id_pedido
-    ) h ON p.id_pedido = h.id_pedido
-    WHERE p.id_estado = 8
+    WHERE p.id_estado = 8 -- Estado: Cancelado
       AND p.fecha_recepcion >= TRUNC(ADD_MONTHS(SYSDATE, -1), 'MM')
       AND p.fecha_recepcion <  TRUNC(SYSDATE, 'MM')
       AND NOT EXISTS (

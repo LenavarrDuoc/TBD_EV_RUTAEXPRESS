@@ -17,22 +17,29 @@ BEGIN
         END IF;
     END IF;
     -- RN 2: Coherencia temporal de fechas
-    IF :NEW.fecha_comprometida < :NEW.fecha_recepcion THEN
         -- Si fecha de recepción a bodega es menor a la fecha comprometida de entrega al destinatario, se levanta error artificial:
+    IF :NEW.fecha_comprometida < :NEW.fecha_recepcion THEN
         RAISE_APPLICATION_ERROR(-20003, 'Error: La fecha comprometida no puede ser anterior a la fecha de recepción.');
     END IF;
 
-    IF :NEW.fecha_entrega IS NOT NULL AND :NEW.fecha_entrega < :NEW.fecha_recepcion THEN
         --la fecha de entrega efectiva no puede ser inferior a la fecha de recepción en bodega, o se levanta error artificial:
+    IF :NEW.fecha_entrega IS NOT NULL AND :NEW.fecha_entrega < :NEW.fecha_recepcion THEN
         RAISE_APPLICATION_ERROR(-20004, 'Error: La fecha de entrega efectiva no puede ser anterior a la fecha de recepción.');
     END IF;
 
-    IF :NEW.fecha_entrega IS NOT NULL AND :NEW.fecha_entrega > SYSDATE THEN
         --la fecha de entrega efectiva no puede ser superior a la fecha de la operación, o se levanta error artificial:
+    IF :NEW.fecha_entrega IS NOT NULL AND :NEW.fecha_entrega > SYSDATE THEN
         RAISE_APPLICATION_ERROR(-20005, 'Error: La fecha de entrega efectiva no puede ser una fecha futura.');
+    END IF;
+
+        --Autocompleta fecha de entrega al momento de la transacción:
+    IF :NEW.id_estado = 6 AND :NEW.fecha_entrega IS NULL THEN
+        :NEW.fecha_entrega := SYSDATE;
     END IF;
 END;
 /
+
+
 
 --PRUEBAS DE TRIGGER:
 --creación de un dato y actualizaciones legales:
@@ -93,4 +100,34 @@ SELECT
     operacion
 FROM HISTORIAL
 ORDER BY id_historial ASC;
+    --probar autocompletado de fecha de entrega al cambiar id_estado = 6 =  entregado
+INSERT INTO PEDIDO (
+    id_estado, 
+    id_cliente, 
+    id_destinatario, 
+    fecha_recepcion, 
+    fecha_comprometida, 
+    fecha_entrega
+) VALUES (
+    1,                  -- Estado inicial
+    1,                  -- ID de cliente de prueba
+    1,                  -- ID de destinatario de prueba
+    SYSDATE - 2,        -- Recepción hace 2 días
+    SYSDATE + 1,        -- Promesa para mañana
+    NULL                -- Nula inicialmente
+);
+
+UPDATE PEDIDO 
+SET id_estado = 6 
+WHERE id_pedido = (SELECT MAX(id_pedido) FROM PEDIDO);
+
+COMMIT;
+
+SELECT 
+    id_pedido, 
+    id_estado, 
+    TO_CHAR(fecha_recepcion, 'DD/MM/YYYY HH24:MI:SS') AS fecha_recepcion,
+    TO_CHAR(fecha_entrega, 'DD/MM/YYYY HH24:MI:SS')   AS fecha_entrega_test_autofill
+FROM PEDIDO 
+WHERE id_pedido = (SELECT MAX(id_pedido) FROM PEDIDO);
 */

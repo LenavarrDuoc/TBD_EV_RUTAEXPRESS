@@ -27,8 +27,8 @@ END;
 --El trigger genera acciones para dos condiciones: crear/insertar(inserting) y actualizar(updating).
 --No se genera condición para borrar ya que la finalidad del historial es mantener registro de todo cambio.
 
---Se corroboró la inserción de un pedido y la activación del trigger que registra el pedido y su estado en tabla HISTORIAL.
-/* INSERT INTO PEDIDO (id_estado, id_cliente, id_destinatario, id_ruta, fecha_recepcion, fecha_comprometida, fecha_entrega) 
+--Se corroboró la activación del trigger mediante la inserción manual de pedidos y sus actualizaciones de estado.
+INSERT INTO PEDIDO (id_estado, id_cliente, id_destinatario, id_ruta, fecha_recepcion, fecha_comprometida, fecha_entrega) 
 VALUES (
     (SELECT id_estado FROM ESTADO_PEDIDO WHERE id_estado = 1), -- Ejemplo: 1 = Ingresado
     (SELECT id_cliente FROM CLIENTE WHERE ROWNUM = 1),
@@ -38,9 +38,9 @@ VALUES (
     TO_DATE('2026-03-20', 'YYYY-MM-DD'),
     NULL
 );
-commit; */
+COMMIT;
 
-/* UPDATE PEDIDO 
+UPDATE PEDIDO 
 SET id_estado = (SELECT id_estado FROM ESTADO_PEDIDO WHERE estado = 'En preparación')
 WHERE id_pedido = 2;
 COMMIT;
@@ -73,4 +73,4 @@ COMMIT;
 UPDATE PEDIDO 
 SET id_estado = (SELECT id_estado FROM ESTADO_PEDIDO WHERE estado = 'Cancelado')
 WHERE id_pedido = 1;
-COMMIT; */
+COMMIT;

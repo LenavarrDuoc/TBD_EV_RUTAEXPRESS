@@ -101,13 +101,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            RETURN;
+            EXIT;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            RETURN;
+            EXIT;
 
         WHEN OTHERS THEN
 
@@ -118,7 +118,7 @@ BEGIN
                 || SQLERRM
             );
 
-            RETURN;
+            EXIT;
 
     END;
 
@@ -406,13 +406,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            RETURN;
+            EXIT;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            RETURN;
+            EXIT;
 
         WHEN OTHERS THEN
 
@@ -423,7 +423,7 @@ BEGIN
                 || SQLERRM
             );
 
-            RETURN;
+            EXIT;
 
     END;
 
@@ -653,13 +653,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            RETURN;
+            EXIT;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            RETURN;
+            EXIT;
 
         WHEN OTHERS THEN
 
@@ -670,7 +670,7 @@ BEGIN
                 || SQLERRM
             );
 
-            RETURN;
+            EXIT;
 
     END;
 
@@ -998,13 +998,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            RETURN;
+            EXIT;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            RETURN;
+            EXIT;
 
         WHEN OTHERS THEN
 
@@ -1015,7 +1015,7 @@ BEGIN
                 || SQLERRM
             );
 
-            RETURN;
+            EXIT;
 
     END;
 

@@ -479,7 +479,233 @@ ANÁLISIS RETRASO_ANOMALIA:
 Retrasos, fechas, estados e inconsistencias.
 */
 
+
+
+
+
 /*
 ANÁLISIS VALIDACIÓN_RUTA:
 Validación de repartidor, vehículo y operación.
 */
+DECLARE
+
+    /*Periodo del análisis*/
+    v_periodo_inicio DATE := DATE '2024-01-01';
+    v_periodo_fin    DATE := DATE '2026-12-31';
+
+
+    /*Record RUTA*/
+    TYPE r_ruta IS RECORD
+    (
+        id_ruta       RUTA.id_ruta%TYPE,
+        id_repartidor RUTA.id_repartidor%TYPE,
+        id_vehiculo   RUTA.id_vehiculo%TYPE
+    );
+
+    v_ruta r_ruta;
+
+
+    /*Rutas del período*/
+    CURSOR c_rutas(p_inicio DATE, p_fin DATE) IS
+    SELECT
+        id_ruta,
+        id_repartidor,
+        id_vehiculo
+    FROM RUTA
+    WHERE fecha_ruta BETWEEN p_inicio AND p_fin
+    ORDER BY id_ruta;
+
+
+    /*Variables*/
+    v_estado_repartidor ESTADO_REPARTIDOR.estado%TYPE;
+    v_estado_vehiculo   ESTADO_VEHICULO.estado%TYPE;
+
+    v_repartidor_habilitado CHAR(2);
+    v_vehiculo_disponible   CHAR(2);
+    v_ruta_valida           CHAR(2);
+
+    v_cantidad_pedidos NUMBER;
+
+    v_inconsistencia VARCHAR2(150);
+    v_observacion    VARCHAR2(500);
+
+
+BEGIN
+
+    /*Limpiar tabla de almacenamiento aislada*/
+    EXECUTE IMMEDIATE 'TRUNCATE TABLE ANA_B4_VALIDACION_RUTA';
+
+
+    /*Rutas dentro del período establecido*/
+    OPEN c_rutas(v_periodo_inicio, v_periodo_fin);
+    LOOP
+
+        FETCH c_rutas INTO v_ruta;
+        EXIT WHEN c_rutas%NOTFOUND;
+
+
+        /*Reiniciar variables para la ruta actual*/
+        v_inconsistencia := NULL;
+        v_observacion    := NULL;
+
+        v_ruta_valida := 'SI';
+
+
+        /*Obtener estado del repartidor*/
+        SELECT er.estado
+        INTO v_estado_repartidor
+        FROM REPARTIDOR r
+        JOIN ESTADO_REPARTIDOR er
+            ON er.id_estado = r.id_estado
+        WHERE r.id_repartidor = v_ruta.id_repartidor;
+
+
+        /*Validar estado del repartidor*/
+        IF v_estado_repartidor
+           IN ('Disponible', 'En ruta')
+        THEN
+
+            v_repartidor_habilitado := 'SI';
+
+        ELSE
+
+            v_repartidor_habilitado := 'NO';
+            v_ruta_valida := 'NO';
+
+            v_inconsistencia := 'REPARTIDOR NO HABILITADO';
+
+            v_observacion := 'El repartidor posee estado: '||v_estado_repartidor;
+
+        END IF;
+
+
+        /*Obtener estado del vehículo*/
+        SELECT ev.estado
+        INTO v_estado_vehiculo
+        FROM VEHICULO v
+        JOIN ESTADO_VEHICULO ev
+            ON ev.id_estado = v.id_estado
+        WHERE v.id_vehiculo = v_ruta.id_vehiculo;
+
+
+        /*Validar disponibilidad del vehículo*/
+        IF UPPER(v_estado_vehiculo)
+           LIKE '%DISPONIBLE%'
+        THEN
+
+            v_vehiculo_disponible := 'SI';
+
+        ELSE
+
+            v_vehiculo_disponible := 'NO';
+            v_ruta_valida := 'NO';
+
+            IF v_inconsistencia IS NULL THEN
+
+                v_inconsistencia := 'VEHÍCULO NO DISPONIBLE';
+
+                v_observacion := 'El vehículo posee estado: '||v_estado_vehiculo;
+
+            ELSE
+
+                v_inconsistencia := 'REPARTIDOR Y VEHÍCULO NO VÁLIDOS';
+
+                v_observacion := 'El repartidor y el vehículo presentan estados incompatibles con la operación.';
+
+            END IF;
+
+        END IF;
+
+
+        /*Contar pedidos asociados a la ruta*/
+        SELECT COUNT(*)
+        INTO v_cantidad_pedidos
+        FROM PEDIDO
+        WHERE id_ruta = v_ruta.id_ruta;
+
+
+        /*Validar existencia de pedidos*/
+        IF v_cantidad_pedidos = 0 THEN
+
+            v_ruta_valida := 'NO';
+
+            IF v_inconsistencia IS NULL THEN
+
+                v_inconsistencia := 'RUTA SIN PEDIDOS';
+
+                v_observacion := 'La ruta no posee pedidos asociados.';
+
+            ELSE
+
+                v_inconsistencia := v_inconsistencia||'; RUTA SIN PEDIDOS';
+
+            END IF;
+
+        END IF;
+
+
+        /*Guardar información procesada*/
+        INSERT INTO ANA_B4_VALIDACION_RUTA
+        (
+            fecha_analisis,
+            periodo_inicio,
+            periodo_fin,
+
+            id_ruta,
+
+            repartidor_habilitado,
+            vehiculo_disponible,
+
+            cantidad_pedidos,
+
+            ruta_valida,
+
+            tipo_inconsistencia,
+            observacion
+        )
+        VALUES
+        (
+            SYSDATE,
+            v_periodo_inicio,
+            v_periodo_fin,
+
+            v_ruta.id_ruta,
+
+            v_repartidor_habilitado,
+            v_vehiculo_disponible,
+
+            v_cantidad_pedidos,
+
+            v_ruta_valida,
+
+            v_inconsistencia,
+            v_observacion
+        );
+
+    END LOOP;
+
+    CLOSE c_rutas;
+    /*Información procesada de las rutas capturada*/
+
+    COMMIT;
+
+
+EXCEPTION
+
+    WHEN OTHERS THEN
+
+        IF c_rutas%ISOPEN THEN
+            CLOSE c_rutas;
+        END IF;
+
+        ROLLBACK;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'ERROR BLOQUE 4: '
+            || SQLCODE
+            || ' - '
+            || SQLERRM
+        );
+
+END;
+/

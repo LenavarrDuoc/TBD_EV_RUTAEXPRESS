@@ -264,6 +264,8 @@ CREATE TABLE MODELO_VEHICULO
     CONSTRAINT fk_modelo_marca
         FOREIGN KEY (id_marca)
         REFERENCES MARCA_VEHICULO(id_marca)
+
+        --requiere constraint de UNIQUE(id_marca, modelo)
 );
 
 --VEHÍCULO: (lista) (verificada)

@@ -9,6 +9,7 @@ DECLARE
     v_periodo_inicio DATE := DATE '2024-01-01';
     v_periodo_fin    DATE := DATE '2026-12-31';
 
+    /*Record RUTA*/
     TYPE r_ruta IS RECORD
     (
         id_ruta        RUTA.id_ruta%TYPE,
@@ -19,9 +20,10 @@ DECLARE
 
     v_ruta r_ruta;
 
+    /*Record PEDIDO*/
     TYPE r_pedido IS RECORD
     (
-        id_pedido          PEDIDO.id_pedido%TYPE,
+        id_pedido           PEDIDO.id_pedido%TYPE,
         estado              ESTADO_PEDIDO.estado%TYPE,
         fecha_comprometida  PEDIDO.fecha_comprometida%TYPE,
         fecha_entrega       PEDIDO.fecha_entrega%TYPE
@@ -29,7 +31,7 @@ DECLARE
 
     v_pedido r_pedido;
 
-    /*Rutas del periodo*/
+    /*Rutas del período*/
     CURSOR c_rutas(p_inicio DATE, p_fin DATE) IS
     SELECT
         id_ruta,
@@ -56,21 +58,22 @@ DECLARE
 
 
     /*Acumuladores*/
-    v_cantidad_pedidos    NUMBER;
-    v_entregados          NUMBER;
-    v_fallidos            NUMBER;
-    v_cancelados          NUMBER;
-    v_atrasados           NUMBER;
-    v_pendientes          NUMBER;
+    v_cantidad_pedidos  NUMBER;
+    v_entregados        NUMBER;
+    v_fallidos          NUMBER;
+    v_cancelados        NUMBER;
+    v_atrasados         NUMBER;
+    v_pendientes        NUMBER;
 
-    v_porcentaje_exito    NUMBER;
-    v_carga_operacional   VARCHAR2(20);
+    v_porcentaje_exito   NUMBER;
+    v_carga_operacional  VARCHAR2(20);
 
 BEGIN
 
+    /*Limpiar tabla de almacenamiento aislada*/
     EXECUTE IMMEDIATE 'TRUNCATE TABLE ANA_B1_OPERACIONAL';
 
-    /*Comenzar recorrido por las rutas*/
+    /*Rutas dentro del período establecido*/
     OPEN c_rutas(v_periodo_inicio, v_periodo_fin);
     LOOP
 
@@ -85,7 +88,7 @@ BEGIN
         v_atrasados        := 0;
         v_pendientes       := 0;
 
-        /*Comenzar recorrido por los pedidos de la ruta actual*/
+        /*Pedidos de la ruta actual*/
         OPEN c_pedidos(v_ruta.id_ruta);
         LOOP
 
@@ -240,6 +243,236 @@ END;
 ANÁLISIS CLIENTE_PRODUCTO:
 Clientes, pedidos y productos.
 */
+DECLARE
+
+    /*Periodo del análisis*/
+    v_periodo_inicio DATE := DATE '2024-01-01';
+    v_periodo_fin    DATE := DATE '2026-12-31';
+
+
+    /*VARRAY de productos*/
+    TYPE varray_productos IS
+        VARRAY(1000) OF NUMBER;
+
+    v_productos  varray_productos := varray_productos();
+
+    TYPE varray_cantidades IS
+        VARRAY(1000) OF NUMBER;
+
+    v_cantidades varray_cantidades := varray_cantidades();
+
+
+    /*Record CLIENTE*/
+    TYPE r_cliente IS RECORD
+    (
+        id_cliente CLIENTE.id_cliente%TYPE
+    );
+
+    v_cliente r_cliente;
+
+
+    /*Record DETALLE_PEDIDO*/
+    TYPE r_detalle_pedido IS RECORD
+    (
+        id_producto PRODUCTO.id_producto%TYPE,
+        cantidad    DETALLE_PEDIDO.cantidad%TYPE
+    );
+
+    v_detalle r_detalle_pedido;
+
+    /*Clientes que realizaron pedidos durante el período*/
+    CURSOR c_clientes (p_inicio DATE, p_fin DATE) IS
+    SELECT DISTINCT
+        c.id_cliente
+    FROM CLIENTE c
+    JOIN PEDIDO p
+        ON p.id_cliente = c.id_cliente
+    WHERE p.fecha_recepcion
+            BETWEEN p_inicio AND p_fin
+    ORDER BY c.id_cliente;
+
+
+    /*Pedidos X Cliente*/
+    CURSOR c_pedidos(p_id_cliente NUMBER) IS
+    SELECT
+        id_pedido
+    FROM PEDIDO
+    WHERE id_cliente = p_id_cliente
+    AND fecha_recepcion
+        BETWEEN v_periodo_inicio
+            AND v_periodo_fin
+    ORDER BY id_pedido;
+
+
+    /*Detalle X Pedido*/
+    CURSOR c_detalles(p_id_pedido NUMBER) IS
+    SELECT
+        id_producto,
+        cantidad
+    FROM DETALLE_PEDIDO
+    WHERE id_pedido = p_id_pedido;
+
+
+    /*Acumuladores*/
+    v_cantidad_pedidos     NUMBER;
+    v_unidades_totales     NUMBER;
+    v_productos_distintos  NUMBER;
+
+    v_indice      NUMBER;
+    v_encontrado  BOOLEAN;
+
+    v_producto_mas_frecuente  NUMBER;
+    v_mayor_cantidad          NUMBER;
+
+
+BEGIN
+
+    /*Limpiar tabla de almacenamiento aislada*/
+    EXECUTE IMMEDIATE 'TRUNCATE TABLE ANA_B2_CLIENTE_PRODUCTO';
+
+     /*Comenzar recorrido por los clientes dentro del período establecido*/
+    OPEN c_clientes(v_periodo_inicio, v_periodo_fin);
+    LOOP
+
+        FETCH c_clientes INTO v_cliente;
+        EXIT WHEN c_clientes%NOTFOUND;
+
+        /*Reiniciar acumuladores para el cliente actual*/
+        v_productos := varray_productos();
+
+        v_cantidades := varray_cantidades();
+
+        v_cantidad_pedidos    := 0;
+        v_unidades_totales    := 0;
+        v_productos_distintos := 0;
+
+        /*Comenzar recorrido por los pedidos del cliente actual*/
+        FOR r_pedido IN c_pedidos(v_cliente.id_cliente)
+        LOOP
+
+            v_cantidad_pedidos := v_cantidad_pedidos + 1;
+
+            /*Comenzar recorrido por los detalles del pedido*/
+            FOR r_detalle IN c_detalles(r_pedido.id_pedido)
+            LOOP
+
+                v_unidades_totales := v_unidades_totales + r_detalle.cantidad;
+
+                v_encontrado := FALSE;
+
+                /*Buscar producto dentro del VARRAY*/
+                IF v_productos.COUNT > 0 THEN
+
+                    FOR i IN 1 .. v_productos.COUNT
+                    LOOP
+
+                        IF v_productos(i) = r_detalle.id_producto THEN
+
+                            v_cantidades(i) := v_cantidades(i) + r_detalle.cantidad;
+
+                            v_encontrado := TRUE;
+
+                            EXIT;
+
+                        END IF;
+
+                    END LOOP;
+
+                END IF;
+
+                /*Producto nuevo*/
+                IF NOT v_encontrado THEN
+
+                    v_productos.EXTEND;
+                    v_cantidades.EXTEND;
+
+                    v_productos(v_productos.COUNT) := r_detalle.id_producto;
+
+                    v_cantidades(v_cantidades.COUNT) := r_detalle.cantidad;
+
+                    v_productos_distintos := v_productos_distintos + 1;
+
+                END IF;
+
+            END LOOP;
+
+        END LOOP;
+
+        /*Determinar producto más frecuente*/
+        v_producto_mas_frecuente := NULL;
+        v_mayor_cantidad := 0;
+
+        IF v_productos.COUNT > 0 THEN
+
+            FOR i IN 1 .. v_productos.COUNT
+            LOOP
+
+                IF v_cantidades(i) > v_mayor_cantidad THEN
+
+                    v_mayor_cantidad := v_cantidades(i);
+
+                    v_producto_mas_frecuente := v_productos(i);
+
+                END IF;
+
+            END LOOP;
+
+        END IF;
+
+        /*Guardar solo la información procesada*/
+        INSERT INTO ANA_B2_CLIENTE_PRODUCTO
+        (
+            fecha_analisis,
+            periodo_inicio,
+            periodo_fin,
+
+            id_cliente,
+
+            cantidad_pedidos,
+            cantidad_productos_distintos,
+            unidades_totales,
+
+            producto_mas_frecuente
+        )
+        VALUES
+        (
+            SYSDATE,
+            v_periodo_inicio,
+            v_periodo_fin,
+
+            v_cliente.id_cliente,
+
+            v_cantidad_pedidos,
+            v_productos_distintos,
+            v_unidades_totales,
+
+            v_producto_mas_frecuente
+        );
+
+    END LOOP;
+    CLOSE c_clientes;
+    /*Información procesada de los clientes capturada*/
+
+    COMMIT;
+
+EXCEPTION
+
+    WHEN OTHERS THEN
+
+        IF c_clientes%ISOPEN THEN
+            CLOSE c_clientes;
+        END IF;
+
+        ROLLBACK;
+
+        DBMS_OUTPUT.PUT_LINE('ERROR BLOQUE 2: '||SQLCODE||' - '||SQLERRM);
+
+END;
+/
+
+
+
+
 
 /*
 ANÁLISIS RETRASO_ANOMALIA:

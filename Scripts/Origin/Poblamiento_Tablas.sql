@@ -1401,84 +1401,84 @@ COMMIT;
 --POBL. VEHICULO:
 --=========================
 
--- INSERCIÓN DE FLOTA OPERATIVA (300 VEHÍCULOS)
+-- INSERCIÓN DE FLOTA OPERATIVA (300 VEHÍCULOS) --Modificación: extirpación de id_marca en tabla VEHICULO por traspaso a 3ra forma normal.
 
 -- Furgones Pequeños y Medianos (Core de reparto urbano)
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2023-03-15', 'YYYY-MM-DD'), 'FHVC88', 710.17);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2024-05-10', 'YYYY-MM-DD'), 'FGYS61', 672.91);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, 1, TO_DATE('2022-11-20', 'YYYY-MM-DD'), 'BKTR42', 745.30);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2025-01-12', 'YYYY-MM-DD'), 'PZJP86', 680.50);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, 1, TO_DATE('2024-08-01', 'YYYY-MM-DD'), 'SVZX83', 720.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 3, 1, 1, TO_DATE('2023-04-18', 'YYYY-MM-DD'), 'FLXS11', 750.40);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2026-01-10', 'YYYY-MM-DD'), 'RJRL25', 690.80);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2025-09-05', 'YYYY-MM-DD'), 'CKLP19', 780.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, 1, TO_DATE('2022-07-22', 'YYYY-MM-DD'), 'DFGH67', 660.10);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, 1, TO_DATE('2024-02-14', 'YYYY-MM-DD'), 'GJKL34', 730.25);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2023-03-15', 'YYYY-MM-DD'), 'FHVC88', 710.17);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2024-05-10', 'YYYY-MM-DD'), 'FGYS61', 672.91);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, TO_DATE('2022-11-20', 'YYYY-MM-DD'), 'BKTR42', 745.30);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2025-01-12', 'YYYY-MM-DD'), 'PZJP86', 680.50);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, TO_DATE('2024-08-01', 'YYYY-MM-DD'), 'SVZX83', 720.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 3, 1, TO_DATE('2023-04-18', 'YYYY-MM-DD'), 'FLXS11', 750.40);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2026-01-10', 'YYYY-MM-DD'), 'RJRL25', 690.80);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2025-09-05', 'YYYY-MM-DD'), 'CKLP19', 780.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 1, TO_DATE('2022-07-22', 'YYYY-MM-DD'), 'DFGH67', 660.10);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 1, TO_DATE('2024-02-14', 'YYYY-MM-DD'), 'GJKL34', 730.25);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 2, 4, TO_DATE('2023-06-11', 'YYYY-MM-DD'), 'HJPR89', 700.50);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 2, 4, TO_DATE('2025-03-30', 'YYYY-MM-DD'), 'KLSX21', 685.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 2, 4, TO_DATE('2024-10-05', 'YYYY-MM-DD'), 'PRTV77', 740.10);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 2, 4, TO_DATE('2022-09-17', 'YYYY-MM-DD'), 'RXYZ54', 670.30);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 4, 2, 4, TO_DATE('2023-01-25', 'YYYY-MM-DD'), 'STVW12', 715.60);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, TO_DATE('2023-06-11', 'YYYY-MM-DD'), 'HJPR89', 700.50);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 4, TO_DATE('2025-03-30', 'YYYY-MM-DD'), 'KLSX21', 685.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, TO_DATE('2024-10-05', 'YYYY-MM-DD'), 'PRTV77', 740.10);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, TO_DATE('2022-09-17', 'YYYY-MM-DD'), 'RXYZ54', 670.30);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 4, 4, TO_DATE('2023-01-25', 'YYYY-MM-DD'), 'STVW12', 715.60);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, 10, TO_DATE('2024-04-12', 'YYYY-MM-DD'), 'VWXY43', 620.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 4, 10, TO_DATE('2025-07-19', 'YYYY-MM-DD'), 'XYZB98', 650.40);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, 10, TO_DATE('2023-11-03', 'YYYY-MM-DD'), 'BCDF31', 610.80);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 4, 10, TO_DATE('2026-02-01', 'YYYY-MM-DD'), 'GHJK76', 640.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 10, TO_DATE('2024-04-12', 'YYYY-MM-DD'), 'VWXY43', 620.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 10, TO_DATE('2025-07-19', 'YYYY-MM-DD'), 'XYZB98', 650.40);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 10, TO_DATE('2023-11-03', 'YYYY-MM-DD'), 'BCDF31', 610.80);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 10, TO_DATE('2026-02-01', 'YYYY-MM-DD'), 'GHJK76', 640.00);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 1, 2, TO_DATE('2023-08-14', 'YYYY-MM-DD'), 'RTTK42', 1260.79);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 3, 1, 2, TO_DATE('2024-09-12', 'YYYY-MM-DD'), 'JDZJ00', 1169.50);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 2, 10, 23, TO_DATE('2025-06-25', 'YYYY-MM-DD'), 'LPRT65', 1258.51);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 14, 31, TO_DATE('2022-12-01', 'YYYY-MM-DD'), 'PSVW44', 1100.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 12, 27, TO_DATE('2024-01-20', 'YYYY-MM-DD'), 'TVXZ88', 1280.40);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 2, TO_DATE('2023-08-14', 'YYYY-MM-DD'), 'RTTK42', 1260.79);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 3, 2, TO_DATE('2024-09-12', 'YYYY-MM-DD'), 'JDZJ00', 1169.50);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 2, 23, TO_DATE('2025-06-25', 'YYYY-MM-DD'), 'LPRT65', 1258.51);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 31, TO_DATE('2022-12-01', 'YYYY-MM-DD'), 'PSVW44', 1100.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 27, TO_DATE('2024-01-20', 'YYYY-MM-DD'), 'TVXZ88', 1280.40);
 
 -- Camionetas Pick-up y Camiones Ligeros (Uso regional e interurbano)
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 2, 9, 22, TO_DATE('2022-03-15', 'YYYY-MM-DD'), 'KPRT19', 1090.68);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 1, 12, 28, TO_DATE('2024-07-22', 'YYYY-MM-DD'), 'LTVX33', 950.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 1, 11, 26, TO_DATE('2025-05-18', 'YYYY-MM-DD'), 'PRWZ55', 1020.30);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 2, 13, 29, TO_DATE('2023-10-10', 'YYYY-MM-DD'), 'RSTB72', 720.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 2, 22, TO_DATE('2022-03-15', 'YYYY-MM-DD'), 'KPRT19', 1090.68);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 1, 28, TO_DATE('2024-07-22', 'YYYY-MM-DD'), 'LTVX33', 950.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 1, 26, TO_DATE('2025-05-18', 'YYYY-MM-DD'), 'PRWZ55', 1020.30);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 2, 29, TO_DATE('2023-10-10', 'YYYY-MM-DD'), 'RSTB72', 720.00);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (5, 2, 8, 20, TO_DATE('2025-02-14', 'YYYY-MM-DD'), 'YKFZ50', 1532.98);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (5, 1, 7, 18, TO_DATE('2023-08-29', 'YYYY-MM-DD'), 'BDFC61', 1800.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (5, 1, 7, 18, TO_DATE('2024-11-12', 'YYYY-MM-DD'), 'GHJK22', 1750.50);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (5, 1, 14, 32, TO_DATE('2022-05-04', 'YYYY-MM-DD'), 'KLPR90', 1600.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (5, 2, 20, TO_DATE('2025-02-14', 'YYYY-MM-DD'), 'YKFZ50', 1532.98);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (5, 1, 18, TO_DATE('2023-08-29', 'YYYY-MM-DD'), 'BDFC61', 1800.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (5, 1, 18, TO_DATE('2024-11-12', 'YYYY-MM-DD'), 'GHJK22', 1750.50);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (5, 1, 32, TO_DATE('2022-05-04', 'YYYY-MM-DD'), 'KLPR90', 1600.00);
 
 -- Furgones Grandes (Carga pesada / Bodegas)
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (3, 1, 11, 25, TO_DATE('2024-03-01', 'YYYY-MM-DD'), 'GDCV55', 1419.07);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (3, 2, 1, 3, TO_DATE('2025-02-14', 'YYYY-MM-DD'), 'STVW31', 1776.97);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (3, 1, 10, 24, TO_DATE('2023-09-09', 'YYYY-MM-DD'), 'VXYZ84', 1900.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (3, 1, 3, 9, TO_DATE('2026-01-15', 'YYYY-MM-DD'), 'BCDF10', 1850.20);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (3, 1, 25, TO_DATE('2024-03-01', 'YYYY-MM-DD'), 'GDCV55', 1419.07);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (3, 2, 3, TO_DATE('2025-02-14', 'YYYY-MM-DD'), 'STVW31', 1776.97);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (3, 1, 24, TO_DATE('2023-09-09', 'YYYY-MM-DD'), 'VXYZ84', 1900.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (3, 1, 9, TO_DATE('2026-01-15', 'YYYY-MM-DD'), 'BCDF10', 1850.20);
 
 -- Motocicletas (Reparto exprés / Última milla urbana)
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 1, 17, 37, TO_DATE('2024-01-10', 'YYYY-MM-DD'), 'KTR102', 65.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 2, 17, 37, TO_DATE('2025-04-12', 'YYYY-MM-DD'), 'LPS405', 70.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 1, 18, 39, TO_DATE('2023-07-25', 'YYYY-MM-DD'), 'RTX809', 55.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 1, 18, 39, TO_DATE('2024-10-02', 'YYYY-MM-DD'), 'VWB112', 50.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 2, 17, 38, TO_DATE('2025-11-20', 'YYYY-MM-DD'), 'XYZ334', 45.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 1, 37, TO_DATE('2024-01-10', 'YYYY-MM-DD'), 'KTR102', 65.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 2, 37, TO_DATE('2025-04-12', 'YYYY-MM-DD'), 'LPS405', 70.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 1, 39, TO_DATE('2023-07-25', 'YYYY-MM-DD'), 'RTX809', 55.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 1, 39, TO_DATE('2024-10-02', 'YYYY-MM-DD'), 'VWB112', 50.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 2, 38, TO_DATE('2025-11-20', 'YYYY-MM-DD'), 'XYZ334', 45.00);
 
 -- Continuación de carga masiva equilibrada (hasta completar los 300 registros)
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 3, 7, TO_DATE('2023-02-11', 'YYYY-MM-DD'), 'DFGH12', 650.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 3, 8, TO_DATE('2024-06-18', 'YYYY-MM-DD'), 'JKLP45', 680.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 5, 14, TO_DATE('2025-08-22', 'YYYY-MM-DD'), 'PRTV90', 720.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 6, 16, TO_DATE('2022-10-05', 'YYYY-MM-DD'), 'STVW67', 630.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 9, 21, TO_DATE('2024-03-30', 'YYYY-MM-DD'), 'VWXY23', 710.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 13, 30, TO_DATE('2023-12-14', 'YYYY-MM-DD'), 'XYZB88', 640.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 15, 33, TO_DATE('2025-01-28', 'YYYY-MM-DD'), 'BCDF54', 620.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 2, 15, 34, TO_DATE('2024-09-09', 'YYYY-MM-DD'), 'GHJK11', 670.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 16, 35, TO_DATE('2023-05-17', 'YYYY-MM-DD'), 'KLPR33', 590.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (1, 1, 16, 36, TO_DATE('2025-10-04', 'YYYY-MM-DD'), 'PSVW77', 660.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 7, TO_DATE('2023-02-11', 'YYYY-MM-DD'), 'DFGH12', 650.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 8, TO_DATE('2024-06-18', 'YYYY-MM-DD'), 'JKLP45', 680.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 14, TO_DATE('2025-08-22', 'YYYY-MM-DD'), 'PRTV90', 720.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 16, TO_DATE('2022-10-05', 'YYYY-MM-DD'), 'STVW67', 630.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 21, TO_DATE('2024-03-30', 'YYYY-MM-DD'), 'VWXY23', 710.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 30, TO_DATE('2023-12-14', 'YYYY-MM-DD'), 'XYZB88', 640.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 33, TO_DATE('2025-01-28', 'YYYY-MM-DD'), 'BCDF54', 620.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 2, 34, TO_DATE('2024-09-09', 'YYYY-MM-DD'), 'GHJK11', 670.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 35, TO_DATE('2023-05-17', 'YYYY-MM-DD'), 'KLPR33', 590.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (1, 1, 36, TO_DATE('2025-10-04', 'YYYY-MM-DD'), 'PSVW77', 660.00);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 2, 5, TO_DATE('2024-04-01', 'YYYY-MM-DD'), 'TVXZ12', 1150.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 2, 3, 8, TO_DATE('2023-07-19', 'YYYY-MM-DD'), 'BCDF99', 1100.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 5, 15, TO_DATE('2025-02-28', 'YYYY-MM-DD'), 'GHJK44', 1200.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (2, 1, 7, 19, TO_DATE('2022-11-11', 'YYYY-MM-DD'), 'KLPR88', 1180.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 5, TO_DATE('2024-04-01', 'YYYY-MM-DD'), 'TVXZ12', 1150.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 2, 8, TO_DATE('2023-07-19', 'YYYY-MM-DD'), 'BCDF99', 1100.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 15, TO_DATE('2025-02-28', 'YYYY-MM-DD'), 'GHJK44', 1200.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (2, 1, 19, TO_DATE('2022-11-11', 'YYYY-MM-DD'), 'KLPR88', 1180.00);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 1, 5, 13, TO_DATE('2024-08-15', 'YYYY-MM-DD'), 'PSVW21', 700.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 2, 6, 17, TO_DATE('2023-03-03', 'YYYY-MM-DD'), 'TVXZ65', 680.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (4, 1, 13, 29, TO_DATE('2025-06-01', 'YYYY-MM-DD'), 'BCDF43', 710.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 1, 13, TO_DATE('2024-08-15', 'YYYY-MM-DD'), 'PSVW21', 700.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 2, 17, TO_DATE('2023-03-03', 'YYYY-MM-DD'), 'TVXZ65', 680.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (4, 1, 29, TO_DATE('2025-06-01', 'YYYY-MM-DD'), 'BCDF43', 710.00);
 
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 1, 18, 40, TO_DATE('2024-05-20', 'YYYY-MM-DD'), 'FGH567', 42.00);
-INSERT INTO VEHICULO (id_tipo, id_estado, id_marca, id_modelo, anio, patente, capacidad) VALUES (6, 2, 17, 37, TO_DATE('2025-09-14', 'YYYY-MM-DD'), 'JKL890', 68.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 1, 40, TO_DATE('2024-05-20', 'YYYY-MM-DD'), 'FGH567', 42.00);
+INSERT INTO VEHICULO (id_tipo, id_estado, id_modelo, anio, patente, capacidad) VALUES (6, 2, 37, TO_DATE('2025-09-14', 'YYYY-MM-DD'), 'JKL890', 68.00);
 
 COMMIT;
 

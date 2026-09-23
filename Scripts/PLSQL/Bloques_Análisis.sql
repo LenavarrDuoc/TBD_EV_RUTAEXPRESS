@@ -79,6 +79,7 @@ DECLARE
     /*Excepción personalizada para validación del período*/
     e_periodo_incoherente EXCEPTION;
     e_periodo_nulo        EXCEPTION;
+    e_solicitud_invalida  EXCEPTION;
 
 BEGIN
 
@@ -101,13 +102,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN OTHERS THEN
 
@@ -118,7 +119,7 @@ BEGIN
                 || SQLERRM
             );
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
     END;
 
@@ -266,6 +267,9 @@ BEGIN
 
 EXCEPTION
 
+    WHEN e_solicitud_invalida THEN
+        DBMS_OUTPUT.PUT_LINE('Período ingresado inválido. No se puede continuar con el análisis.');
+
     WHEN OTHERS THEN
 
         IF c_pedidos%ISOPEN THEN
@@ -275,8 +279,6 @@ EXCEPTION
         IF c_rutas%ISOPEN THEN
             CLOSE c_rutas;
         END IF;
-
-        ROLLBACK;
 
         DBMS_OUTPUT.PUT_LINE(
             'ERROR BLOQUE 1: '
@@ -384,6 +386,7 @@ DECLARE
     /*Excepción personalizada para validación del período*/
     e_periodo_incoherente  EXCEPTION;
     e_periodo_nulo         EXCEPTION;
+    e_solicitud_invalida   EXCEPTION;
 
 BEGIN
 
@@ -406,13 +409,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN OTHERS THEN
 
@@ -423,7 +426,7 @@ BEGIN
                 || SQLERRM
             );
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
     END;
 
@@ -473,7 +476,7 @@ BEGIN
 
                             v_encontrado := TRUE;
 
-                            EXIT;
+                            RAISE e_solicitud_invalida;
 
                         END IF;
 
@@ -558,6 +561,9 @@ BEGIN
 
 EXCEPTION
 
+    WHEN e_solicitud_invalida THEN
+        DBMS_OUTPUT.PUT_LINE('Período ingresado inválido. No se puede continuar con el análisis.');
+
     WHEN OTHERS THEN
 
         IF c_clientes%ISOPEN THEN
@@ -629,8 +635,10 @@ DECLARE
 
 
     /*Excepción definida por el usuario*/
-    e_fecha_incoherente EXCEPTION;
-    e_periodo_nulo      EXCEPTION;
+    e_fecha_incoherente   EXCEPTION;
+    e_periodo_incoherente EXCEPTION;
+    e_periodo_nulo        EXCEPTION;
+    e_solicitud_invalida  EXCEPTION;
 
 BEGIN
 
@@ -653,13 +661,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN OTHERS THEN
 
@@ -670,7 +678,7 @@ BEGIN
                 || SQLERRM
             );
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
     END;
 
@@ -901,6 +909,9 @@ BEGIN
 
 EXCEPTION
 
+    WHEN e_solicitud_invalida THEN
+        DBMS_OUTPUT.PUT_LINE('Período ingresado inválido. No se puede continuar con el análisis.');
+
     WHEN OTHERS THEN
 
         IF c_pedidos%ISOPEN THEN
@@ -976,6 +987,7 @@ DECLARE
     /*Excepción personalizada para validación del período*/
     e_periodo_incoherente EXCEPTION;
     e_periodo_nulo        EXCEPTION;
+    e_solicitud_invalida   EXCEPTION;
 
 BEGIN
 
@@ -998,13 +1010,13 @@ BEGIN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período fin no puede ser anterior al período inicio.');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN e_periodo_nulo THEN
 
             DBMS_OUTPUT.PUT_LINE('ERROR EN PARÁMETROS: El período inicio no puede ser nulo');
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
         WHEN OTHERS THEN
 
@@ -1015,7 +1027,7 @@ BEGIN
                 || SQLERRM
             );
 
-            EXIT;
+            RAISE e_solicitud_invalida;
 
     END;
 
@@ -1178,6 +1190,9 @@ BEGIN
 
 
 EXCEPTION
+
+    WHEN e_solicitud_invalida THEN
+        DBMS_OUTPUT.PUT_LINE('Período ingresado inválido. No se puede continuar con el análisis.');
 
     WHEN OTHERS THEN
 

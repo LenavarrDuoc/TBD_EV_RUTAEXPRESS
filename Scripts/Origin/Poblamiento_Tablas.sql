@@ -1769,6 +1769,401 @@ INSERT INTO ESTADO_PEDIDO (estado) VALUES ('Rechazado');
 
 COMMIT;
 
+/* ============================================================
+   POBLACIÓN DE PEDIDOS
+   100 pedidos con distribución controlada para análisis
+   ============================================================ */
+
+-- Todos los pedidos se crean inicialmente como RECIBIDO (1)
+-- Los estados finales se asignan posteriormente mediante UPDATE.
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(1, 1, 1, 1,
+ DATE '2026-08-01', DATE '2026-08-03', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(1, 2, 2, 1,
+ DATE '2026-08-01', DATE '2026-08-04', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(8, 3, 3, 1,
+ DATE '2026-08-01', DATE '2026-08-04', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(1, 4, 4, 1,
+ DATE '2026-08-02', DATE '2026-08-05', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(8, 5, 5, 1,
+ DATE '2026-08-02', DATE '2026-08-05', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(7, 6, 6, 1,
+ DATE '2026-08-02', DATE '2026-08-06', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(1, 7, 7, 1,
+ DATE '2026-08-03', DATE '2026-08-06', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(9, 8, 8, 1,
+ DATE '2026-08-03', DATE '2026-08-07', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(9, 9, 9, 1,
+ DATE '2026-08-03', DATE '2026-08-07', NULL);
+
+INSERT INTO PEDIDO
+(id_estado, id_cliente, id_destinatario, id_ruta,
+ fecha_recepcion, fecha_comprometida, fecha_entrega)
+VALUES
+(8, 10, 10, 1,
+ DATE '2026-08-04', DATE '2026-08-08', NULL);
+
+
+/* ============================================================
+   PEDIDOS 11 - 20
+   Ruta 2
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,11,11,2,DATE '2026-08-04',DATE '2026-08-08',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,12,12,2,DATE '2026-08-04',DATE '2026-08-09',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,13,13,2,DATE '2026-08-05',DATE '2026-08-09',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,14,14,2,DATE '2026-08-05',DATE '2026-08-10',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,15,15,2,DATE '2026-08-05',DATE '2026-08-10',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,16,16,2,DATE '2026-08-06',DATE '2026-08-11',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,17,17,2,DATE '2026-08-06',DATE '2026-08-11',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,18,18,2,DATE '2026-08-06',DATE '2026-08-12',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,19,19,2,DATE '2026-08-07',DATE '2026-08-12',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,20,20,2,DATE '2026-08-07',DATE '2026-08-13',NULL);
+
+
+/* ============================================================
+   PEDIDOS 21 - 30
+   Ruta 3 y Ruta 4
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,1,21,3,DATE '2026-08-08',DATE '2026-08-13',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,2,22,3,DATE '2026-08-08',DATE '2026-08-14',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,3,23,3,DATE '2026-08-09',DATE '2026-08-14',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,4,24,3,DATE '2026-08-09',DATE '2026-08-15',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,5,25,3,DATE '2026-08-10',DATE '2026-08-15',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,6,26,4,DATE '2026-08-10',DATE '2026-08-16',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,7,27,4,DATE '2026-08-11',DATE '2026-08-16',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,8,28,4,DATE '2026-08-11',DATE '2026-08-17',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,9,29,4,DATE '2026-08-12',DATE '2026-08-17',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,10,30,4,DATE '2026-08-12',DATE '2026-08-18',NULL);
+
+
+/* ============================================================
+   PEDIDOS 31 - 40
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,21,31,5,DATE '2026-08-13',DATE '2026-08-18',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,22,32,5,DATE '2026-08-13',DATE '2026-08-19',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,23,33,5,DATE '2026-08-14',DATE '2026-08-19',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,24,34,5,DATE '2026-08-14',DATE '2026-08-20',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,25,35,5,DATE '2026-08-15',DATE '2026-08-20',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,26,36,6,DATE '2026-08-15',DATE '2026-08-21',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,27,37,6,DATE '2026-08-16',DATE '2026-08-21',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,28,38,6,DATE '2026-08-16',DATE '2026-08-22',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,29,39,6,DATE '2026-08-17',DATE '2026-08-22',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,30,40,6,DATE '2026-08-17',DATE '2026-08-23',NULL);
+
+
+/* ============================================================
+   PEDIDOS 41 - 50
+   Clientes recurrentes
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,1,41,7,DATE '2026-08-18',DATE '2026-08-23',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,2,42,7,DATE '2026-08-18',DATE '2026-08-24',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,3,43,7,DATE '2026-08-19',DATE '2026-08-24',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,4,44,7,DATE '2026-08-19',DATE '2026-08-25',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,5,45,7,DATE '2026-08-20',DATE '2026-08-25',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,6,46,8,DATE '2026-08-20',DATE '2026-08-26',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,7,47,8,DATE '2026-08-21',DATE '2026-08-26',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,8,48,8,DATE '2026-08-21',DATE '2026-08-27',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,9,49,8,DATE '2026-08-22',DATE '2026-08-27',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,10,50,8,DATE '2026-08-22',DATE '2026-08-28',NULL);
+
+
+/* ============================================================
+   PEDIDOS 51 - 60
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,11,51,9,DATE '2026-08-23',DATE '2026-08-28',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,12,52,9,DATE '2026-08-23',DATE '2026-08-29',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,13,53,9,DATE '2026-08-24',DATE '2026-08-29',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,14,54,9,DATE '2026-08-24',DATE '2026-08-30',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,15,55,9,DATE '2026-08-25',DATE '2026-08-30',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,16,56,10,DATE '2026-08-25',DATE '2026-08-31',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,17,57,10,DATE '2026-08-26',DATE '2026-08-31',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,18,58,10,DATE '2026-08-26',DATE '2026-09-01',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,19,59,10,DATE '2026-08-27',DATE '2026-09-01',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,20,60,10,DATE '2026-08-27',DATE '2026-09-02',NULL);
+
+
+/* ============================================================
+   PEDIDOS 61 - 75
+   Sin ruta
+   Se utilizan para detectar pedidos no asignados.
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,31,31,NULL,DATE '2026-08-05',DATE '2026-08-10',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,32,32,NULL,DATE '2026-08-06',DATE '2026-08-11',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,33,33,NULL,DATE '2026-08-07',DATE '2026-08-12',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,34,34,NULL,DATE '2026-08-08',DATE '2026-08-13',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,35,35,NULL,DATE '2026-08-09',DATE '2026-08-14',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,36,36,NULL,DATE '2026-08-10',DATE '2026-08-15',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,37,37,NULL,DATE '2026-08-11',DATE '2026-08-16',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,38,38,NULL,DATE '2026-08-12',DATE '2026-08-17',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,39,39,NULL,DATE '2026-08-13',DATE '2026-08-18',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,40,40,NULL,DATE '2026-08-14',DATE '2026-08-19',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,41,41,NULL,DATE '2026-08-15',DATE '2026-08-20',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,42,42,NULL,DATE '2026-08-16',DATE '2026-08-21',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,43,43,NULL,DATE '2026-08-17',DATE '2026-08-22',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,44,44,NULL,DATE '2026-08-18',DATE '2026-08-23',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,45,45,NULL,DATE '2026-08-19',DATE '2026-08-24',NULL);
+
+
+
+
+
+/* ============================================================
+   PEDIDOS 76 - 100
+   Vuelven a utilizar rutas y clientes recurrentes
+   ============================================================ */
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,1,11,11,DATE '2026-08-20',DATE '2026-08-25',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,2,12,12,DATE '2026-08-20',DATE '2026-08-26',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,3,13,13,DATE '2026-08-21',DATE '2026-08-26',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,4,14,14,DATE '2026-08-21',DATE '2026-08-27',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,5,15,15,DATE '2026-08-22',DATE '2026-08-27',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,6,16,16,DATE '2026-08-22',DATE '2026-08-28',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,7,17,17,DATE '2026-08-23',DATE '2026-08-28',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,8,18,18,DATE '2026-08-23',DATE '2026-08-29',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,9,19,19,DATE '2026-08-24',DATE '2026-08-29',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,10,20,20,DATE '2026-08-24',DATE '2026-08-30',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,1,21,21,DATE '2026-08-25',DATE '2026-08-30',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,2,22,22,DATE '2026-08-25',DATE '2026-08-31',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,3,23,23,DATE '2026-08-26',DATE '2026-08-31',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,7,4,24,24,DATE '2026-08-26',DATE '2026-09-01',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,5,25,25,DATE '2026-08-27',DATE '2026-09-01',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,6,26,26,DATE '2026-08-27',DATE '2026-09-02',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,7,27,27,DATE '2026-08-28',DATE '2026-09-02',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,8,28,28,DATE '2026-08-28',DATE '2026-09-03',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,9,29,29,DATE '2026-08-29',DATE '2026-09-03',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,10,30,30,DATE '2026-08-29',DATE '2026-09-04',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,8,11,31,31,DATE '2026-08-30',DATE '2026-09-04',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,9,12,32,32,DATE '2026-08-30',DATE '2026-09-05',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,13,33,33,DATE '2026-08-31',DATE '2026-09-05',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,14,34,34,DATE '2026-08-31',DATE '2026-09-06',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,6,15,35,35,DATE '2026-09-01',DATE '2026-09-06',NULL);
+
+INSERT INTO PEDIDO VALUES
+(DEFAULT,1,16,36,36,DATE '2026-09-01',DATE '2026-09-07',NULL);
+
 
 
 
@@ -1965,3 +2360,209 @@ INSERT INTO PRODUCTO (nombre, descripcion) VALUES ('Raqueta de Tenis', 'Raqueta 
 INSERT INTO PRODUCTO (nombre, descripcion) VALUES ('Pelotas de Tenis Pack 3', 'Pack de pelotas de tenis');
 
 COMMIT;
+
+
+
+
+
+--=========================
+--POBL. DETALLE_PEDIDO
+--=========================
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (1, 1, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (1, 24, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (2, 87, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (2, 13, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (2, 156, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (3, 42, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (4, 7, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (4, 91, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (5, 118, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (5, 35, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (6, 64, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (6, 12, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (6, 143, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (7, 29, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (8, 101, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (8, 55, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (9, 16, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (9, 76, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (9, 132, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (10, 48, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (11, 93, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (11, 6, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (12, 157, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (12, 38, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (13, 71, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (13, 145, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (13, 22, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (14, 109, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (15, 51, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (15, 83, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (16, 134, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (16, 17, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (17, 62, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (17, 98, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (17, 41, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (18, 11, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (19, 152, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (19, 73, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (20, 26, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (20, 115, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (20, 58, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (21, 89, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (22, 33, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (22, 127, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (23, 4, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (23, 66, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (24, 140, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (24, 19, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (24, 104, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (25, 77, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (26, 123, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (26, 52, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (27, 31, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (27, 96, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (27, 8, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (28, 149, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (29, 44, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (29, 116, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (30, 68, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (30, 27, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (30, 154, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (31, 14, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (32, 85, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (32, 46, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (33, 137, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (34, 59, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (34, 103, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (35, 21, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (35, 131, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (35, 74, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (36, 9, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (37, 120, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (37, 36, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (38, 88, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (38, 47, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (38, 160, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (39, 61, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (40, 102, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (40, 15, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (41, 129, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (41, 53, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (42, 78, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (42, 146, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (42, 30, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (43, 112, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (44, 39, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (44, 124, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (45, 69, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (45, 151, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (45, 25, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (46, 97, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (47, 10, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (47, 136, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (48, 56, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (48, 119, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (49, 43, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (49, 84, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (49, 155, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (50, 72, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (51, 18, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (51, 107, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (52, 148, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (52, 63, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (53, 34, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (53, 121, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (53, 92, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (54, 135, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (55, 28, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (55, 142, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (56, 65, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (56, 111, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (57, 50, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (57, 159, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (57, 81, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (58, 122, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (59, 37, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (59, 114, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (60, 45, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (60, 99, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (60, 67, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (61, 110, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (62, 23, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (62, 141, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (63, 80, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (63, 153, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (64, 49, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (64, 90, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (64, 130, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (65, 105, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (66, 70, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (66, 158, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (67, 32, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (67, 95, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (68, 113, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (68, 20, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (68, 138, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (69, 79, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (70, 100, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (70, 162, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (71, 54, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (71, 125, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (72, 40, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (72, 133, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (72, 94, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (73, 75, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (74, 139, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (74, 60, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (75, 126, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (75, 57, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (76, 108, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (76, 163, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (76, 86, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (77, 150, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (78, 5, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (78, 117, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (79, 128, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (79, 35, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (80, 52, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (80, 144, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (80, 68, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (81, 163, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (82, 18, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (82, 82, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (83, 106, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (83, 46, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (83, 147, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (84, 71, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (85, 26, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (85, 159, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (86, 64, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (86, 135, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (86, 10, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (87, 116, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (88, 48, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (88, 100, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (89, 27, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (89, 154, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (90, 41, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (90, 73, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (90, 122, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (91, 89, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (92, 12, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (92, 131, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (93, 58, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (93, 143, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (93, 66, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (94, 97, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (95, 34, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (95, 119, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (96, 155, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (96, 87, 3);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (96, 50, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (97, 76, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (98, 13, 4);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (98, 140, 1);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (99, 29, 5);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (100, 30, 2);
+INSERT INTO DETALLE_PEDIDO (id_pedido, id_producto, cantidad) VALUES (100, 35, 1);

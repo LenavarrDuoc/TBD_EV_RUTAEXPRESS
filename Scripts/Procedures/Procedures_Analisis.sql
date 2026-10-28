@@ -816,7 +816,7 @@ BEGIN
             /*Calcular días de atraso*/
             v_dias_atraso := fn_calcular_dias_atraso(
                 v_pedido.fecha_comprometida,
-                v_pedido_fecha_entrega
+                v_pedido.fecha_entrega
             );
 
 
@@ -986,7 +986,7 @@ Validación de repartidor, vehículo y operación.
 */
 CREATE OR REPLACE FUNCTION fn_obtener_estado_repartidor(
     p_id_repartidor NUMBER
-) RETURN CHAR IS
+) RETURN VARCHAR2 IS
     v_estado VARCHAR2;
 BEGIN
     SELECT 
@@ -998,11 +998,11 @@ BEGIN
     WHERE r.id_repartidor = p_id_repartidor;
 
     RETURN v_estado;
-END fn_repartidor_habilitado;
+END fn_obtener_estado_repartidor;
 
 CREATE OR REPLACE FUNCTION fn_obtener_estado_vehiculo(
     p_id_vehiculo NUMBER
-) RETURN CHAR IS
+) RETURN VARCHAR2 IS
     v_estado VARCHAR2;
 BEGIN
     SELECT 

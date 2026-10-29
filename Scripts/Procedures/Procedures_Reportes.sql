@@ -1,7 +1,4 @@
-/* Se generan procedimientos para generar los reportes de pedidos entregados, cancelados y rechazados del mes.*/
-
-
---PROCEDIMIENTO PARA REPORTES DE PEDIDOS ENTREGADOS:
+-- 1. PROCEDIMIENTO PARA REPORTES DE PEDIDOS ENTREGADOS
 CREATE OR REPLACE PROCEDURE prc_generar_rep_entregados IS
 BEGIN
     INSERT INTO REP_PEDIDOS_ENTREGADOS (
@@ -30,12 +27,12 @@ BEGIN
           SELECT 1 FROM REP_PEDIDOS_ENTREGADOS r WHERE r.id_pedido = p.id_pedido
       );
 
-    COMMIT;
+    -- Nota: Se quita COMMIT en este bloque de proceso y ahora se gestiona en prc_ejecutar_cierre_mensual para garantizar atomicidad transaccional.
 END prc_generar_rep_entregados;
 /
 
 
---PROCEDIMIENTO PARA REPORTES DE PEDIDOS CANCELADOS:
+-- 2. PROCEDIMIENTO PARA REPORTES DE PEDIDOS CANCELADOS
 CREATE OR REPLACE PROCEDURE prc_generar_rep_cancelados IS
 BEGIN
     INSERT INTO REP_PEDIDOS_CANCELADOS (
@@ -63,12 +60,12 @@ BEGIN
           SELECT 1 FROM REP_PEDIDOS_CANCELADOS r WHERE r.id_pedido = p.id_pedido
       );
 
-    COMMIT;
+    -- Nota: Se quita COMMIT en este bloque de proceso y ahora se gestiona en prc_ejecutar_cierre_mensual para garantizar atomicidad transaccional.
 END prc_generar_rep_cancelados;
 /
 
 
---PROCEDIMIENTO PARA REPORTES DE PEDIDOS RECHAZADOS:
+-- 3. PROCEDIMIENTO PARA REPORTES DE PEDIDOS RECHAZADOS
 CREATE OR REPLACE PROCEDURE prc_generar_rep_rechazados IS
 BEGIN
     INSERT INTO REP_PEDIDOS_RECHAZADOS (
@@ -94,16 +91,26 @@ BEGIN
           SELECT 1 FROM REP_PEDIDOS_RECHAZADOS r WHERE r.id_pedido = p.id_pedido
       );
 
-    COMMIT;
+    -- Nota: Se quita COMMIT en este bloque de proceso y ahora se gestiona en prc_ejecutar_cierre_mensual para garantizar atomicidad transaccional.
 END prc_generar_rep_rechazados;
 /
 
---PROCEDIMIENTO PRINCIPAL PARA EJECUTAR TODOS LOS REPORTES:
+
+-- 4. PROCEDIMIENTO PRINCIPAL PARA EJECUTAR TODOS LOS REPORTES
 CREATE OR REPLACE PROCEDURE prc_ejecutar_cierre_mensual IS
 BEGIN
+    -- Se ejecutan los tres reportes dentro de la misma transacción:
     prc_generar_rep_entregados;
     prc_generar_rep_cancelados;
     prc_generar_rep_rechazados;
+
+    -- Si los tres procesos finalizan correctamente, se efectúa el COMMIT global del procedimiento de reporte.
+    COMMIT;
+    --Y la siguiente excepción hace rollback en caso de falla:
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK; -- Ante cualquier falla en cualquiera de los reportes, se revierten todos los cambios del cierre.
+        RAISE_APPLICATION_ERROR(-20099, 'Error en el proceso de cierre mensual: ' || SQLERRM); --SQLERRM retorna el error SQL del la última ejecución de código (la que generó el error). Se combina un error personalizado para log de procesos de negocio, junto con la causa de error SQL.
 END prc_ejecutar_cierre_mensual;
 /
 

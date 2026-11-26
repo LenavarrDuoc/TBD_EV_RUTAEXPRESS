@@ -133,3 +133,30 @@ BEGIN
   );
 END;
 /
+
+--Select para verificar el mes de los últimos pedidos.
+/*
+SELECT 
+    id_estado, 
+    TO_CHAR(fecha_recepcion, 'YYYY-MM') AS mes_recepcion, 
+    COUNT(*) AS total
+FROM PEDIDO
+GROUP BY id_estado, TO_CHAR(fecha_recepcion, 'YYYY-MM')
+ORDER BY mes_recepcion DESC;
+*/
+
+
+--Ejecución manual de procedimiento de cierre mensual:
+
+/*
+BEGIN
+    prc_ejecutar_cierre_mensual;
+END;
+/
+
+SELECT 'ENTREGADOS' AS reporte, COUNT(*) AS filas FROM REP_PEDIDOS_ENTREGADOS
+UNION ALL
+SELECT 'CANCELADOS', COUNT(*) FROM REP_PEDIDOS_CANCELADOS
+UNION ALL
+SELECT 'RECHAZADOS', COUNT(*) FROM REP_PEDIDOS_RECHAZADOS;
+*/

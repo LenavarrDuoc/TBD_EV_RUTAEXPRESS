@@ -705,3 +705,70 @@ CREATE TABLE ANA_B4_VALIDACION_RUTA
     CONSTRAINT ck_ana_b4_pedidos
         CHECK (cantidad_pedidos >= 0)
 );
+
+
+
+--Carga de archivos según fecha para prueba de los scripts. Cambiar fecha acorde a la actual de ejecución.
+/*
+DECLARE
+    TYPE t_ids IS TABLE OF PEDIDO.id_pedido%TYPE;
+    v_ids_creados t_ids := t_ids();
+    v_nuevo_id    PEDIDO.id_pedido%TYPE;
+    v_fecha_base  DATE;
+BEGIN
+    -- 1. CREAR 20 PEDIDOS EN ESTADO INICIAL (1 = Recibido) EN OCTUBRE 2026
+    FOR i IN 1..20 LOOP
+        -- Distribuye las fechas entre el 2 y el 21 de octubre de 2026
+        v_fecha_base := DATE '2026-10-01' + i;
+
+        INSERT INTO PEDIDO (
+            fecha_recepcion,
+            fecha_comprometida,
+            fecha_entrega,
+            id_estado,
+            id_cliente,
+            id_destinatario,
+            id_ruta
+        ) VALUES (
+            v_fecha_base,
+            v_fecha_base + 3, -- Comprometida 3 días después
+            NULL,             -- Sin fecha de entrega al crearse
+            1,                -- Estado inicial: 1 = Recibido (cumple el trigger)
+            1,                -- Ajustar si tu id_cliente válido es distinto de 1
+            1,                -- Ajustar si tu id_destinatario válido es distinto de 1
+            1                 -- Ajustar si tu id_ruta válido es distinto de 1
+        )
+        RETURNING id_pedido INTO v_nuevo_id;
+
+        v_ids_creados.EXTEND;
+        v_ids_creados(v_ids_creados.COUNT) := v_nuevo_id;
+    END LOOP;
+
+    -- 2. MODIFICAR LOS 20 PEDIDOS A ESTADOS FINALES PARA LOS REPORTES
+    -- Del 1 al 10 -> Estado 6 (Entregado)
+    FOR i IN 1..10 LOOP
+        UPDATE PEDIDO
+        SET id_estado     = 6,
+            fecha_entrega = fecha_comprometida - 1
+        WHERE id_pedido = v_ids_creados(i);
+    END LOOP;
+
+    -- Del 11 al 15 -> Estado 8 (Cancelado)
+    FOR i IN 11..15 LOOP
+        UPDATE PEDIDO
+        SET id_estado = 8
+        WHERE id_pedido = v_ids_creados(i);
+    END LOOP;
+
+    -- Del 16 al 20 -> Estado 9 (Rechazado)
+    FOR i IN 16..20 LOOP
+        UPDATE PEDIDO
+        SET id_estado = 9
+        WHERE id_pedido = v_ids_creados(i);
+    END LOOP;
+
+    COMMIT;
+    DBMS_OUTPUT.PUT_LINE('Se crearon y actualizaron 20 pedidos en octubre de 2026 (10 Entregados, 5 Cancelados, 5 Rechazados).');
+END;
+/
+*/

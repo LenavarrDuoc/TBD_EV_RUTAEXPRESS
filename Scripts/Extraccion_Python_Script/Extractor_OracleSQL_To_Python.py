@@ -26,7 +26,8 @@ df_entregados['estado_final'] = 'ENTREGADO'
 df_cancelados['estado_final'] = 'CANCELADO'
 df_rechazados['estado_final'] = 'RECHAZADO'
 
-# Concatenamos (apilamos) los 3 DataFrames uno debajo del otro
+# Concatenamos (apilamos) los 3 DataFrames uno debajo del otro.
+# Ignore_index=True es un atributo propio de la función .concat de Pandas para ignorar el index que cada dato trae y reindexar nuevamente en secuencia los datos del DataFrame resultante.
 df_consolidado = pd.concat([df_entregados, df_cancelados, df_rechazados], ignore_index=True)
 
 # Agregamos el atributo adicional
@@ -34,7 +35,7 @@ df_consolidado['analizado'] = False
 
 # Construimos la lista de documentos excluyendo las llaves con valores nulos (NaN)
 datos_mongo = []
-for registro in df_consolidado.to_dict(orient='records'):
+for registro in df_consolidado.to_dict(orient='records'): #orient='records' es opción de atributo de .to_dict que genera una lista de diccionarios, donde cada diccionario representa un registro del DataFrame.
     # Conserva la llave solo si el valor no es nulo, demostrando el esquema dinámico
     documento_limpio = {llave: valor for llave, valor in registro.items() if pd.notnull(valor)}
     datos_mongo.append(documento_limpio)

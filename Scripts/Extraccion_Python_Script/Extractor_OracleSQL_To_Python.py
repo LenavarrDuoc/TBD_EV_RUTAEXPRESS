@@ -44,10 +44,10 @@ for registro in df_consolidado.to_dict(orient='records'):
 # ==========================================
 # Conexión directa al puerto 27017 (sin auth según la configuración de tu contenedor)
 mongo_client = MongoClient('mongodb://localhost:27017/')
-mongo_db = mongo_client['logistica_db'] # Puedes cambiar el nombre de la base de datos
-coleccion_destino = mongo_db['cierre_mensual_pedidos'] # Puedes cambiar el nombre de la colección
+mongo_db = mongo_client['logistica_db'] # Nombre de la base de datos a discreción.
+coleccion_destino = mongo_db['cierre_mensual_pedidos'] # Nombre de la colección a discreción.
 
-# Insertamos los documentos
+# Inserción de los documentos
 if datos_mongo:
     resultado = coleccion_destino.insert_many(datos_mongo)
     print(f"Éxito: Se consolidaron {len(resultado.inserted_ids)} pedidos en MongoDB.")

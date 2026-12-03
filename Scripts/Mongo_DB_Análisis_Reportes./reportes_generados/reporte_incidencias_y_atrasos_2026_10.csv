@@ -1,0 +1,11 @@
+﻿id_reporte,id_pedido,fecha_recepcion,fecha_comprometida,fecha_reporte,observacion,estado_final,motivo_cancelacion,cancelado_por,analizado,fecha_analisis,motivo_rechazo
+1,155,2026-10-14,2026-10-17,2026-11-26 12:36:46,Pedido anulado en el ciclo operativo,CANCELADO,Cancelación de orden solicitada,Cliente / Sistema,True,2026-12-02 17:43:31.463,
+2,156,2026-10-15,2026-10-18,2026-11-26 12:36:46,Pedido anulado en el ciclo operativo,CANCELADO,Cancelación de orden solicitada,Cliente / Sistema,True,2026-12-02 17:43:31.463,
+3,157,2026-10-16,2026-10-19,2026-11-26 12:36:46,Pedido anulado en el ciclo operativo,CANCELADO,Cancelación de orden solicitada,Cliente / Sistema,True,2026-12-02 17:43:31.463,
+4,153,2026-10-12,2026-10-15,2026-11-26 12:36:46,Pedido anulado en el ciclo operativo,CANCELADO,Cancelación de orden solicitada,Cliente / Sistema,True,2026-12-02 17:43:31.463,
+5,154,2026-10-13,2026-10-16,2026-11-26 12:36:46,Pedido anulado en el ciclo operativo,CANCELADO,Cancelación de orden solicitada,Cliente / Sistema,True,2026-12-02 17:43:31.463,
+1,158,2026-10-17,2026-10-20,2026-11-26 12:36:46,El destinatario o cliente no aceptó la recepción del paquete,RECHAZADO,,,True,2026-12-02 17:43:31.463,Rechazado en domicilio / punto de entrega
+2,161,2026-10-20,2026-10-23,2026-11-26 12:36:46,El destinatario o cliente no aceptó la recepción del paquete,RECHAZADO,,,True,2026-12-02 17:43:31.463,Rechazado en domicilio / punto de entrega
+3,162,2026-10-21,2026-10-24,2026-11-26 12:36:46,El destinatario o cliente no aceptó la recepción del paquete,RECHAZADO,,,True,2026-12-02 17:43:31.463,Rechazado en domicilio / punto de entrega
+4,159,2026-10-18,2026-10-21,2026-11-26 12:36:46,El destinatario o cliente no aceptó la recepción del paquete,RECHAZADO,,,True,2026-12-02 17:43:31.463,Rechazado en domicilio / punto de entrega
+5,160,2026-10-19,2026-10-22,2026-11-26 12:36:46,El destinatario o cliente no aceptó la recepción del paquete,RECHAZADO,,,True,2026-12-02 17:43:31.463,Rechazado en domicilio / punto de entrega
